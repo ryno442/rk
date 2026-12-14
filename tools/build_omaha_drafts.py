@@ -103,8 +103,9 @@ CHIPS = ('<p><a href="/humana-medicare/">Humana</a> | <a href="/aetna-medicare/"
 # ---------------------------------------------------------------- overview
 OV_FAQ = [
     ("Which Medicare Supplement plans does Mutual of Omaha sell in Florida?",
-     "Mutual of Omaha sells standardized Medigap plans in Florida, including Plans A, F, G and N. Plan F is open only "
-     "to people who became eligible for Medicare before January 1, 2020. Ask us for the plans offered at your ZIP code."),
+     "Mutual of Omaha sells standardized Medigap plans in Florida, including Plans F, G and N. Plan F is open only "
+     "to people who became eligible for Medicare before January 1, 2020. Plan A may be offered in limited cases, such as to some "
+     "people under 65 who are on Medicare because of a disability. Ask us for the plans offered at your ZIP code."),
     ("Does Mutual of Omaha use attained-age pricing?",
      "Yes. Mutual of Omaha prices Medicare Supplement plans by attained age, so premiums rise as you get older. "
      "Rates can also vary by ZIP code and tobacco status, and non-tobacco users usually pay less."),
@@ -128,7 +129,7 @@ Slug: /mutual-of-omaha/  (do not change)
 SEO title: Mutual of Omaha Medicare Supplement Florida | 2027 Rates
 Meta description: Compare Mutual of Omaha Medicare Supplement plans in Florida. Search rates by ZIP code, see how attained-age pricing works, and get a free agent quote.
 Changes vs live: all quote links go to the Mutual of Omaha agent page (no SunFire), no ancillary-product links or cards,
-one consistent plan list (A, F, G, N - CONFIRM with the carrier), "Rates Held for Life" claim removed (Medigap premiums
+one consistent plan list (F, G, N confirmed by the owner; Plan A only as the under-65 disability note), "Rates Held for Life" claim removed (Medigap premiums
 are not locked), unverifiable "usually the lowest rates" wording softened, sidebar trimmed to Medicare-only, FAQ + FAQPage schema added.
 -->"""
 
@@ -145,10 +146,10 @@ def build_overview():
         '<p>Medicare Supplement plans are standardized by law, so a Plan G from Mutual of Omaha covers the same benefits '
         'as a Plan G from any other carrier. What differs is price, rate history and service.</p>',
         '<table><tr><th>Plan</th><th>What it covers</th><th>Who it fits</th></tr>'
-        '<tr><td>Plan A</td><td>Core benefits only</td><td>Lowest-cost entry point</td></tr>'
         '<tr><td>Plan F</td><td>Everything, including the Part B deductible</td><td>Only if you became eligible for Medicare before January 1, 2020</td></tr>'
         '<tr><td>Plan G</td><td>Everything except the Part B deductible</td><td>The most popular choice for people new to Medicare</td></tr>'
         '<tr><td>Plan N</td><td>Like Plan G, with small copays on some visits</td><td>Lower premium in exchange for copays</td></tr></table>',
+        '<p><strong>Under 65 on Medicare because of a disability?</strong> Plan A (core benefits) may be offered in some cases. Ask us what Mutual of Omaha offers you in Florida.</p>',
         '<p>Plan availability can change. We confirm what Mutual of Omaha offers at your ZIP code before you apply.</p>',
         '<h2>How Mutual of Omaha prices Medigap</h2>',
         '<ul><li><strong>Attained-age pricing.</strong> Your premium is based on your current age and rises as you get older.</li>'
@@ -198,7 +199,7 @@ SEO title: Mutual of Omaha Medicare in Florida | How to Enroll
 Meta description: How to enroll in Mutual of Omaha Medicare Supplement in Florida: when you can enroll, what you need, and how to search rates by ZIP code with a licensed agent.
 Changes vs live: separate ancillary-product application URL and its cards removed, every quote link goes to the
 Mutual of Omaha agent page (no SunFire), ZIP rate search added, "24/7 Nurse Support Line" claim removed (unverified),
-plan list made consistent (A, F, G, N - CONFIRM with the carrier), page repositioned around enrollment so it no longer
+plan list made consistent (F, G, N confirmed by the owner; Plan A only as the under-65 disability note), page repositioned around enrollment so it no longer
 duplicates /mutual-of-omaha/ (which targets plans and rates), AEP dates left as the live page had them, FAQ + FAQPage schema added.
 -->"""
 
@@ -212,7 +213,7 @@ def build_medicare():
         '<a href="/mutual-of-omaha/">Mutual of Omaha plans and rates page</a>.</p>',
         zip_widget("mooMd", "See Mutual of Omaha Medicare rates in your ZIP code"),
         '<h2>What Mutual of Omaha Medicare offers in Florida</h2>',
-        '<p>Mutual of Omaha&rsquo;s Medicare product in Florida is Medicare Supplement insurance, offered as Plans A, F, G and N. '
+        '<p>Mutual of Omaha&rsquo;s Medicare product in Florida is Medicare Supplement insurance, offered as Plans F, G and N. Some people under 65 on Medicare because of a disability may be offered Plan A. '
         'It fills the deductibles, copays and coinsurance that Original Medicare leaves you with.</p>',
         '<ul><li>Use any doctor or hospital in the U.S. that accepts Medicare</li><li>No networks or referrals</li>'
         '<li>Guaranteed renewable for as long as you pay your premium</li><li>Coverage travels with you anywhere in the U.S.</li>'
