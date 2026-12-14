@@ -173,7 +173,7 @@ def hdg_section():
         '<p>High Deductible Plan G has the same benefits as standard Plan G, but it pays nothing until you have paid a yearly deductible. '
         'For 2027 that deductible is %s, set by Medicare. After you reach it, the plan pays like Plan G for the rest of the year. '
         'The premium is lower than standard Plan G because you carry the first %s of risk. '
-        'Mutual of Omaha offers High Deductible Plan G where it is available. We confirm it for your ZIP code before you apply. '
+        'Mutual of Omaha offers High Deductible Plan G in Florida. '
         'Unlike Plan F, High Deductible Plan G is not limited to people who became eligible for Medicare before 2020.</p>'
         % (money(HDG_DED), money(HDG_DED)),
         '<p>Only costs that standard Plan G would cover count toward the deductible: the Part A hospital deductible and the 20 percent '
@@ -206,7 +206,7 @@ def hdg_section():
         'hospital year, but it will not cover the whole deductible. Prescription drugs are not covered by either plan.</li></ul>' % (money(HDG_DED), money(HDG_DED)),
         '<h3>Next step</h3>',
         '<p>Search your ZIP code above or call <a href="%s">%s</a>. We will quote standard Plan G and High Deductible Plan G side by side '
-        'and price a hospital indemnity plan with it, so you see your real numbers.</p>' % (TEL, PHONE),
+        'and price a Mutual of Omaha hospital indemnity plan with it, so you see your real numbers.</p>' % (TEL, PHONE),
     ])
 
 # ---------------------------------------------------------------- overview
@@ -223,7 +223,7 @@ OV_FAQ = [
      "You can also call (855) 847-7020 and an agent will compare it with other Florida carriers."),
     ("What is High Deductible Plan G and is it available in Florida?",
      "High Deductible Plan G has the same benefits as Plan G after a yearly deductible ($3,050 in 2027). Premiums are lower in exchange. "
-     "Mutual of Omaha offers it where it is available, and we confirm it for your ZIP code before you apply."),
+     "Mutual of Omaha offers it in Florida."),
     ("Can I pair High Deductible Plan G with a hospital indemnity plan?",
      "Yes. A hospital indemnity plan pays you a fixed cash benefit when you are in the hospital, which you can use toward the deductible. "
      "It does not cover the whole deductible, and it has its own premium and rules. See the worked examples on this page."),
@@ -244,7 +244,7 @@ Slug: /mutual-of-omaha/  (do not change)
 SEO title: Mutual of Omaha Medicare Supplement Florida | 2027 Rates
 Meta description: Compare Mutual of Omaha Medicare Supplement plans in Florida, including High Deductible Plan G. Search rates by ZIP code and get a free agent quote.
 Changes vs live: all quote links go to the Mutual of Omaha agent page (no SunFire), no ancillary-product links or cards,
-one consistent plan list (F, G, N confirmed by the owner; Plan A only as the under-65 disability note; High Deductible Plan G added where available), new HD Plan G + hospital indemnity section with example costs. EXAMPLE PREMIUMS IN THAT SECTION ARE ILLUSTRATIVE: replace with a real Mutual of Omaha FL quote before publishing; Part A deductible is approximate, "Rates Held for Life" claim removed (Medigap premiums
+one consistent plan list (F, G, N confirmed by the owner; Plan A only as the under-65 disability note; High Deductible Plan G and hospital indemnity confirmed available in Florida by the owner), new HD Plan G + hospital indemnity section with example costs. EXAMPLE PREMIUMS IN THAT SECTION ARE ILLUSTRATIVE: replace with a real Mutual of Omaha FL quote before publishing; Part A deductible is approximate, "Rates Held for Life" claim removed (Medigap premiums
 are not locked), unverifiable "usually the lowest rates" wording softened, sidebar trimmed to Medicare-only, FAQ + FAQPage schema added.
 -->"""
 
@@ -264,7 +264,7 @@ def build_overview():
         '<tr><td>Plan F</td><td>Everything, including the Part B deductible</td><td>Only if you became eligible for Medicare before January 1, 2020</td></tr>'
         '<tr><td>Plan G</td><td>Everything except the Part B deductible</td><td>The most popular choice for people new to Medicare</td></tr>'
         '<tr><td>Plan N</td><td>Like Plan G, with small copays on some visits</td><td>Lower premium in exchange for copays</td></tr>'
-        '<tr><td>High Deductible Plan G</td><td>Same as Plan G after a %s yearly deductible (2027)</td><td>Lower premium if you can carry the deductible, where available. <a href="/mutual-of-omaha/#hd-g-hip">See how it pairs with a hospital indemnity plan</a></td></tr></table>' % money(HDG_DED),
+        '<tr><td>High Deductible Plan G</td><td>Same as Plan G after a %s yearly deductible (2027)</td><td>Lower premium if you can carry the deductible. <a href="/mutual-of-omaha/#hd-g-hip">See how it pairs with a hospital indemnity plan</a></td></tr></table>' % money(HDG_DED),
         '<p><strong>Under 65 on Medicare because of a disability?</strong> Plan A (core benefits) may be offered in some cases. Ask us what Mutual of Omaha offers you in Florida.</p>',
         '<p>Plan availability can change. We confirm what Mutual of Omaha offers at your ZIP code before you apply.</p>',
         '<h2>How Mutual of Omaha prices Medigap</h2>',
@@ -331,7 +331,7 @@ def build_medicare():
         zip_widget("mooMd", "See Mutual of Omaha Medicare rates in your ZIP code"),
         '<h2>What Mutual of Omaha Medicare offers in Florida</h2>',
         '<p>Mutual of Omaha&rsquo;s Medicare product in Florida is Medicare Supplement insurance, offered as Plans F, G and N. Some people under 65 on Medicare because of a disability may be offered Plan A. '
-        'High Deductible Plan G is also available where Mutual of Omaha offers it; see <a href="/mutual-of-omaha/#hd-g-hip">how it pairs with a hospital indemnity plan</a>. '
+        'Mutual of Omaha also offers High Deductible Plan G in Florida; see <a href="/mutual-of-omaha/#hd-g-hip">how it pairs with a hospital indemnity plan</a>. '
         'It fills the deductibles, copays and coinsurance that Original Medicare leaves you with.</p>',
         '<ul><li>Use any doctor or hospital in the U.S. that accepts Medicare</li><li>No networks or referrals</li>'
         '<li>Guaranteed renewable for as long as you pay your premium</li><li>Coverage travels with you anywhere in the U.S.</li>'
