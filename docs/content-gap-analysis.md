@@ -20,7 +20,7 @@ HTML, and re-run `python3 tools/build_drafts.py`.
 |---|---|---|
 | **2027 Open Enrollment guide** (all 5) | OE opens Nov 1, 2026. The enhanced subsidies expired 12/31/2025, the 400% FPL cliff is back, there is no repayment cap from 2026 coverage onward, and the 2027 max OOP is $12,000/$24,000. High search volume, and none of the skill notes list a dated OE page. | `open-enrollment-2027.html` |
 | **No-subsidy options page** (all 5) | Households over 400% FPL lose all help for 2027. This is the biggest new audience this season, and it feeds HSA-Bronze, ICHRA, STM (where legal) and supplemental sales. | `no-subsidy-health-insurance-options.html` |
-| **Medicare AEP 2027** (all 5) | AEP runs Oct 15 - Dec 7, 2026. The Part D cap goes to $2,400 and the deductible to $700. Also covers MA-to-Medigap switching, with a warning about underwriting. | `medicare-annual-enrollment.html` |
+| **Medicare page** (all 6) | Reworked in late December 2026 from fall annual enrollment (ended Dec 7) to the Medicare Advantage Open Enrollment Period, Jan 1 - Mar 31, 2027, with the 2027 Part A/B/D figures. Keeps the `/medicare-annual-enrollment/` slug because the Florida page is already live there; update existing pages in place. | `medicare-annual-enrollment.html` |
 
 ## 2. Products IHA is contracted for with no known page
 

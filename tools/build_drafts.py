@@ -22,7 +22,7 @@ SITES = {
         mphone="(972) 666-0578 ext. 2", mtel="+19726660578,2",  # comma pause auto-dials ext. 2
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027", jan1="December 15, 2026",
+        oe="November 1, 2026 through January 15, 2027",
         stm=True,
         stm_note=("Texas allows short-term plans, but most policies sold in Texas today run only a few "
                   "months. Ask us what terms are available on your start date."),
@@ -35,7 +35,7 @@ SITES = {
         mphone="312.800.0751", mtel="+13128000751",
         contact="/contact-us/",
         exchange="Get Covered Illinois", exchange_url="https://getcovered.illinois.gov/",
-        oe="November 1, 2026 through January 15, 2027", jan1="December 15, 2026",
+        oe="November 1, 2026 through January 15, 2027",
         stm=False,
         stm_note=("Illinois banned the sale of new short-term health plans starting January 1, 2025, "
                   "so they are not an option here."),
@@ -48,7 +48,7 @@ SITES = {
         mphone="(312) 726-6565", mtel="+13127266565",
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027", jan1="December 15, 2026",
+        oe="November 1, 2026 through January 15, 2027",
         stm=True,
         stm_note=("Florida law allows short-term plans with initial terms under 12 months and up to "
                   "36 months in total, but each carrier sets its own limits, and many sell shorter terms."),
@@ -61,7 +61,7 @@ SITES = {
         mphone="(855) 847-7020", mtel="+18558477020",
         contact="/contact/",  # existing PA contact page (ID 19) - keep its slug
         exchange="Pennie", exchange_url="https://pennie.com/",
-        oe="November 1, 2026 through January 15, 2027", jan1="December 15, 2026",
+        oe="November 1, 2026 through January 15, 2027",
         stm=True,
         stm_note=("Short-term plans are sold in Pennsylvania, but the policies available today are "
                   "generally limited to about three or four months in total."),
@@ -74,7 +74,7 @@ SITES = {
         mphone="(855) 847-7020", mtel="+18558477020",
         contact="/contact-us/",
         exchange="Covered California", exchange_url="https://www.coveredca.com/",
-        oe="November 1, 2026 through January 31, 2027", jan1="December 31, 2026",
+        oe="November 1, 2026 through January 31, 2027",
         stm=False,
         stm_note=("California bans short-term limited duration health insurance (SB 910, "
                   "Insurance Code 10123.61), so it is not an option here."),
@@ -87,7 +87,7 @@ SITES = {
         mphone="(312) 726-6565", mtel="+13127266565",
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027", jan1="December 15, 2026",
+        oe="November 1, 2026 through January 15, 2027",
         stm=True,
         stm_note=("Indiana law allows short-term plans with initial terms up to 364 days and up to 36 months "
                   "in total, with at least $2 million in benefits, but each carrier sets its own limits and "
@@ -172,7 +172,7 @@ def agency_fine(s):
     return (f'<p class="iha-fine">{s["name"]} is a licensed independent insurance agency. We are not '
             f'affiliated with or endorsed by {s["exchange"]}, the United States government, the federal '
             f'Medicare program, or the {s["regulator"]}. Plan availability, benefits and premiums vary by '
-            f'county and carrier. Information on this page is general, current as of October 2026, and '
+            f'county and carrier. Information on this page is general, current as of December 2026, and '
             f'subject to change. Quotes are estimates and are not a contract or offer of insurance.</p>')
 
 
@@ -195,21 +195,23 @@ SUPP_FINE = ('<p class="iha-fine">This is supplemental coverage. It does not cou
 
 def page_open_enrollment(s):
     ca = s["abbr"] == "CA"
+    end = s["oe"].split(" through ")[1]
     title = f"{YEAR} Open Enrollment in {s['state']}: Dates, Deadlines and What Changed"
     faqs = [
         (f"When is open enrollment for {YEAR} health insurance in {s['state']}?",
-         f"Open enrollment through {s['exchange']} runs {s['oe']}. Enroll by {s['jan1']} for coverage that "
-         f"starts January 1, {YEAR}. Deadlines can be extended, so check {s['exchange']} or call us."),
+         f"Open enrollment through {s['exchange']} runs {s['oe']}. The last day to enroll is {end}, and plans "
+         f"chosen now generally start February 1, {YEAR}. Deadlines can be extended, so check {s['exchange']} "
+         "or call us."),
         ("Did the extra ACA subsidies come back?",
-         "Not as of October 2026. The enhanced premium tax credits expired on December 31, 2025. For "
+         "Not as of December 2026. The enhanced premium tax credits expired on December 31, 2025. For "
          f"{YEAR} coverage, households above 400% of the federal poverty level do not qualify for a premium "
          "tax credit, and those below it are expected to pay a larger share of income than they did through 2025."),
         ("What happens if my income estimate is wrong?",
          "Starting with 2026 coverage, there is no cap on paying back extra advance premium tax credits at tax "
          "time. If your income goes up during the year, report it right away so your credit is adjusted."),
         ("Can I keep my current plan?",
-         f"Many people are renewed automatically, but carriers change networks, drugs and prices every year. "
-         f"Compare before {s['jan1']} so a renewal does not lock you into a worse fit."),
+         f"Many people were renewed automatically, but carriers change networks, drugs and prices every year. "
+         f"You can still switch to a better fit until {end}."),
         ("Does it cost more to use an agent?",
          "No. Licensed agents are paid by the carrier, and the premium is the same whether you enroll with us, "
          f"on {s['exchange']}, or with the carrier directly."),
@@ -225,24 +227,23 @@ def page_open_enrollment(s):
         mandate = ("<li><strong>California still has an individual mandate.</strong> Going without qualifying "
                    "coverage can mean a state tax penalty on Form FTB 3853.</li>")
     body = f"""
-<p class="iha-lead">Open enrollment for {YEAR} health insurance in {s['state']} runs <strong>{s['oe']}</strong>. <!-- ANNUAL UPDATE -->
-This year matters more than most: the extra federal subsidies are gone, many carriers filed rate increases, and
+<p class="iha-lead">Open enrollment for {YEAR} health insurance in {s['state']} ends <strong>{end}</strong>, and plans
+chosen now generally start February 1, {YEAR}. <!-- ANNUAL UPDATE --> This year matters more than most: the extra federal subsidies are gone, many carriers filed rate increases, and
 the rules for paying back subsidies got stricter. Here is what changed and how to avoid a surprise bill.</p>
 
 <h2>Key {YEAR} dates</h2>
 <table>
 <tr><th>Date</th><th>What it means</th></tr>
 <tr><td>November 1, 2026</td><td>Open enrollment begins on {s['exchange']} and off-exchange with carriers</td></tr>
-<tr><td>{s['jan1']}</td><td>Last day to enroll for coverage starting January 1, {YEAR}</td></tr>
-<tr><td>{s['oe'].split(' through ')[1]}</td><td>Open enrollment ends. Enrolling after the January 1 deadline usually means a February 1 start</td></tr>
+<tr><td>{end}</td><td>Last day of open enrollment. Plans chosen now generally start February 1, {YEAR}</td></tr>
+<tr><td>After {end}</td><td>You need a qualifying life event to enroll or change plans</td></tr>
 </table>
-<p>After open enrollment closes, you generally need a qualifying life event (losing other coverage, moving,
-marriage, a new baby) to enroll or change plans.</p>
+<p>Qualifying life events include losing other coverage, moving, marriage and a new baby.</p>
 
 <h2>What changed for {YEAR}</h2>
 <ul>
 <li><strong>The enhanced subsidies expired.</strong> The larger premium tax credits that ran from 2021 through 2025
-ended on December 31, 2025, and Congress had not restored them as of October 2026. The 400% of poverty income
+ended on December 31, 2025, and Congress had not restored them as of December 2026. The 400% of poverty income
 limit is back, so some households who had help before will get none in {YEAR}.</li>
 <li><strong>No cap on paying subsidies back.</strong> Starting with 2026 coverage, if your advance credit was too
 large you repay the full difference when you file taxes. Accurate income estimates now matter a lot.</li>
@@ -254,8 +255,8 @@ covered care is $12,000 for one person and $24,000 for a family. <!-- ANNUAL UPD
 {mandate}
 </ul>
 
-<div class="iha-box iha-warn"><strong>Do not just let it auto-renew.</strong> If your plan's premium jumped or your
-subsidy shrank, a different metal level, network or carrier may cost less. We compare every plan we offer in your
+<div class="iha-box iha-warn"><strong>Auto-renewed? You can still switch until {end}.</strong> If your plan's premium
+jumped or your subsidy shrank, a different metal level, network or carrier may cost less. We compare every plan we offer in your
 county, on and off {s['exchange']}, in one call.</div>
 
 <h2>If you earn too much for a subsidy</h2>
@@ -271,15 +272,15 @@ options without a subsidy</a>.</p>
 <li>Enrollment on {s['exchange']} or directly with the carrier, at no cost to you</li>
 <li>Help all year with claims, ID cards and mid-year changes</li>
 </ul>
-{cta(s, f"Get your {YEAR} quote before {s['jan1']}", "Same premium as enrolling yourself. A licensed agent reviews your options with you.")}
+{cta(s, f"Get your {YEAR} quote before {end}", "Same premium as enrolling yourself. A licensed agent reviews your options with you.")}
 {faq_html(faqs)}
 {agency_fine(s)}
 """
     return dict(
         slug=f"open-enrollment-{YEAR}", title=title, faqs=faqs, body=body,
         seo=f"{YEAR} Open Enrollment {s['state']}: Dates and Deadlines",
-        meta=(f"{s['state']} open enrollment for {YEAR} runs {s['oe'].replace(' through ', ' - ')}. "
-              f"What changed with subsidies, deadlines, and how to compare plans free."),
+        meta=(f"{s['state']} open enrollment for {YEAR} ends {end}. What changed with subsidies, what to do if "
+              f"you were auto-renewed, and how to compare plans free."),
         parent="Top level or under Individual / Health Insurance",
         sites="all")
 
@@ -343,7 +344,7 @@ cost less in total than a Gold plan for some families. They do not replace major
 
 <h3>Turning 65 soon?</h3>
 <p>Medicare is not tied to income the way marketplace credits are. If anyone in your household is close to 65, plan
-the switch now. See our <a href="/medicare-annual-enrollment/">Medicare annual enrollment guide</a>.</p>
+the switch now. See our <a href="/medicare-annual-enrollment/">Medicare guide for {YEAR}</a>.</p>
 {cta(s, "Get a full-price comparison", "We show every plan we offer in your county, with and without a subsidy.")}
 {faq_html(faqs)}
 {agency_fine(s)}
@@ -517,7 +518,7 @@ benefits vary by carrier and state; the policy controls.</p>
 
 
 def page_aep(s):
-    title = f"Medicare Annual Enrollment for {YEAR} in {s['state']}"
+    title = f"Medicare Advantage Open Enrollment {YEAR} in {s['state']}"
     bday = ""
     if s["abbr"] == "CA":
         bday = ("<h3>California's Birthday Rule</h3><p>California gives Medigap policyholders a 60-day window "
@@ -538,69 +539,89 @@ def page_aep(s):
                 'Medicare-Supplement-Plan-in-Indiana-without-any-medical-questions" target="_blank" '
                 'rel="noopener">Read how the Indiana birthday rule works</a>.</p>')
     faqs = [
-        (f"When is Medicare open enrollment for {YEAR}?",
-         f"The annual enrollment period runs October 15 through December 7, 2026. Changes take effect "
-         f"January 1, {YEAR}."),
-        (f"What is the Part D out-of-pocket cap in {YEAR}?",
-         f"$2,400 for covered drugs, up from $2,100 in 2026. The maximum standard deductible rises to $700."),
-        ("Can I switch Medicare Supplement plans during annual enrollment?",
-         "You can apply any time, but annual enrollment does not give you a guaranteed right to a Medigap plan. "
-         "Outside a guaranteed-issue situation, the carrier can ask health questions and decline you."
+        (f"When is the Medicare Advantage Open Enrollment Period in {YEAR}?",
+         f"January 1 through March 31, {YEAR}. If you are in a Medicare Advantage plan on January 1, you can make "
+         "one plan change during that time."),
+        ("What changes can I make?",
+         "You can switch to a different Medicare Advantage plan, or leave Medicare Advantage for Original Medicare "
+         "and add a standalone Part D drug plan. You get one change, and it takes effect the first day of the month "
+         "after the plan gets your request."),
+        ("I have Original Medicare. Can I join a Medicare Advantage plan now?",
+         "Not during this period. It is only for people already in Medicare Advantage. Moving from Original Medicare "
+         "into Medicare Advantage, or from one standalone Part D plan to another, waits for annual enrollment "
+         "(October 15 - December 7) unless you qualify for a special enrollment period."),
+        ("Can I get a Medicare Supplement if I leave my Advantage plan?",
+         "You can apply, but this period does not give you a guaranteed right to a Medigap plan. Outside a "
+         "guaranteed-issue situation, the carrier can ask health questions and decline you."
          + (f" {s['state']}'s birthday rule, described above, is an exception." if bday else "")),
-        ("What if I miss December 7?",
-         "If you are in a Medicare Advantage plan, you get one change between January 1 and March 31, either to "
-         "another Advantage plan or back to Original Medicare."),
+        (f"What is the Part D out-of-pocket cap in {YEAR}?",
+         "$2,400 for covered drugs, up from $2,100 in 2026. The maximum standard deductible rises to $700."),
+        ("What if I miss March 31?",
+         "Most changes then wait for annual enrollment, October 15 - December 7, unless you qualify for a special "
+         "enrollment period, for example after a move or losing other coverage."),
     ]
     body = f"""
-<p class="iha-lead">Medicare annual enrollment runs <strong>October 15 through December 7, 2026</strong>, for coverage
-starting January 1, {YEAR}. <!-- ANNUAL UPDATE --> Plans change every year, including premiums, drug lists, pharmacy
-networks, and doctor networks. Here is what to check before December 7.</p>
+<p class="iha-lead">If you are in a Medicare Advantage plan, the <strong>Medicare Advantage Open Enrollment Period runs
+January 1 through March 31, {YEAR}</strong>. <!-- ANNUAL UPDATE --> It is your one chance this year to change course
+if your plan's doctors, drug coverage or costs are not working out. Here is what you can and cannot do.</p>
 
 <h2>{YEAR} Medicare dates</h2>
 <table>
 <tr><th>Window</th><th>What you can do</th></tr>
-<tr><td>Oct 15 - Dec 7, 2026</td><td>Join, switch or drop a Medicare Advantage or Part D plan</td></tr>
-<tr><td>Jan 1 - Mar 31, {YEAR}</td><td>If you are in Medicare Advantage: make one switch to another Advantage plan or return to Original Medicare</td></tr>
+<tr><td>Jan 1 - Mar 31, {YEAR}</td><td>In Medicare Advantage: make one switch to another Advantage plan, or return to Original Medicare and add a Part D plan</td></tr>
+<tr><td>Jan 1 - Mar 31, {YEAR}</td><td>General Enrollment Period: sign up for Part A or Part B if you missed your first chance. Coverage starts the month after you sign up, and late penalties may apply</td></tr>
+<tr><td>Oct 15 - Dec 7, {YEAR}</td><td>Annual enrollment for {YEAR + 1} coverage: join, switch or drop a Medicare Advantage or Part D plan</td></tr>
 <tr><td>Any time</td><td>Apply for a Medicare Supplement (health questions may apply)</td></tr>
 </table>
 
-<h2>What changes in {YEAR}</h2>
+<h2>What you can and cannot do before March 31</h2>
 <ul>
-<li><strong>Part D out-of-pocket cap rises to $2,400</strong> (from $2,100 in 2026). <!-- ANNUAL UPDATE --></li>
-<li><strong>Maximum Part D deductible rises to $700</strong> (from $615). <!-- ANNUAL UPDATE --></li>
-<li><strong>Part B standard premium rises to $209.40 a month</strong> (from $202.90), and the <strong>Part B deductible
-to $292</strong> (from $283). Higher earners pay more. <!-- ANNUAL UPDATE --></li>
-<li><strong>Part A hospital deductible rises to $1,776</strong> per benefit period (from $1,736). Hospital coinsurance is
+<li><strong>You can</strong> switch from one Medicare Advantage plan to another, with or without drug coverage</li>
+<li><strong>You can</strong> drop Medicare Advantage, go back to Original Medicare, and join a standalone Part D plan</li>
+<li><strong>You cannot</strong> move from Original Medicare into Medicare Advantage during this period</li>
+<li><strong>You cannot</strong> switch from one standalone Part D plan to another</li>
+<li><strong>Only one change.</strong> It takes effect the first of the month after your new plan gets the request</li>
+</ul>
+<p>New to Medicare? If you joined a Medicare Advantage plan when you first got Medicare, you also get a three-month
+window to make one change, counted from the month your Medicare started.</p>
+
+<h2>Medicare costs in {YEAR}</h2>
+<ul>
+<li><strong>Part D out-of-pocket cap is $2,400</strong> (up from $2,100 in 2026). <!-- ANNUAL UPDATE --></li>
+<li><strong>Maximum Part D deductible is $700</strong> (up from $615). <!-- ANNUAL UPDATE --></li>
+<li><strong>Part B standard premium is $209.40 a month</strong> (up from $202.90), and the <strong>Part B deductible
+is $292</strong> (up from $283). Higher earners pay more. <!-- ANNUAL UPDATE --></li>
+<li><strong>Part A hospital deductible is $1,776</strong> per benefit period (up from $1,736). Hospital coinsurance is
 $444 a day for days 61-90 and $888 a day for lifetime reserve days; skilled nursing coinsurance is $222 a day for days
 21-100. <!-- ANNUAL UPDATE --></li>
-<li>Check your plan's Annual Notice of Change for network, drug list and copay changes.</li>
 </ul>
 
 <h2>Thinking about leaving Medicare Advantage for a Medigap plan?</h2>
-<p>You can drop an Advantage plan during annual enrollment, but <strong>line up the Medigap plan first</strong>. Outside
+<p>You can return to Original Medicare before March 31, but <strong>line up the Medigap plan first</strong>. Outside
 guaranteed-issue situations, Medigap carriers can ask health questions and decline you. Federal rules guarantee your
 right in some cases, such as when you joined Medicare Advantage for the first time within the last 12 months, or your
 plan leaves your area. Apply for the supplement, wait for approval, and then switch.</p>
 {bday}
 
-<h2>Your annual enrollment checklist</h2>
+<h2>Is your plan working for you?</h2>
 <ul>
-<li>Are all your prescriptions on next year's drug list, at the same tier?</li>
-<li>Are your doctors and hospitals still in network?</li>
-<li>Is your preferred pharmacy still preferred?</li>
-<li>What is the plan's maximum out-of-pocket for {YEAR}?</li>
-<li>Did dental, vision, or hearing extras change?</li>
+<li>Are your doctors and hospitals still in network this year?</li>
+<li>Are your prescriptions covered at the cost you expected?</li>
+<li>Have you had trouble getting prior authorization or referrals?</li>
+<li>How much have you already paid toward the plan's {YEAR} out-of-pocket maximum?</li>
+<li>Are the dental, vision, or hearing extras what you were promised?</li>
 </ul>
+<p>If any answer is no, call us before March 31. We will compare the plans we offer in your area.</p>
 {cta(s, f"Review your {YEAR} Medicare options", "Compare plans in your ZIP code online, or have a licensed agent review your drugs and doctors.", quote_url=SUNFIRE, quote_label="Compare Plans Online", medicare=True)}
 {faq_html(faqs)}
 {medicare_fine(s)}
 """
     return dict(
         slug="medicare-annual-enrollment", title=title, faqs=faqs, body=body,
-        seo=f"Medicare Open Enrollment {YEAR} {s['abbr']}: Oct 15 - Dec 7",
-        meta=(f"Medicare annual enrollment for {YEAR} runs Oct 15 - Dec 7, 2026. What changes in {s['state']}, "
-              f"the new $2,400 Part D cap, and a checklist. Free agent review."),
-        parent="Under Medicare",
+        seo=f"Medicare Advantage Open Enrollment {YEAR} {s['abbr']}: Jan-Mar",
+        meta=(f"Medicare Advantage Open Enrollment runs Jan 1 - Mar 31, {YEAR}. What you can change in "
+              f"{s['state']}, {YEAR} Medicare costs, and free agent help."),
+        parent="Under Medicare (keep the existing /medicare-annual-enrollment/ page and slug; replace its content)",
         sites="all")
 
 
@@ -846,8 +867,8 @@ health questions.</li>
 <li>Anyone who wants predictable costs and can afford the higher premium</li>
 </ul>
 <p>Compare Supplement plans on our <a href="/insurance-applications/medicare-supplement-plans/">Florida Medicare
-Supplement page</a>, or see what changes this fall in our <a href="/medicare-annual-enrollment/">annual enrollment
-guide</a>.</p>
+Supplement page</a>, or see what you can change before March 31 in our
+<a href="/medicare-annual-enrollment/">Medicare Advantage open enrollment guide</a>.</p>
 {cta(s, "Get a side-by-side for your ZIP code", "We compare Advantage plans and Supplement premiums from the carriers we offer in your county.", quote_url=SUNFIRE, quote_label="Compare Plans Online", medicare=True)}
 {faq_html(faqs)}
 {medicare_fine(s)}
