@@ -3,7 +3,7 @@
 Copy-paste prompts for publishing the drafts in `drafts/` from **Claude Code on Ryan's Mac**, where Chrome is
 logged in to each site's wp-admin. Cloud sessions can't publish: they have no WordPress login.
 
-Last updated December 28, 2026.
+Last updated December 28, 2026, after checking each live site.
 
 ## Before every session
 
@@ -12,105 +12,64 @@ Last updated December 28, 2026.
 3. In Chrome, log in to the site's `/wp-admin/`.
 4. Turn on **Chrome > View > Developer > Allow JavaScript from Apple Events**. Turn it off again when you're done.
 
-## Order and deadlines
+## Status and what's left (checked December 28, 2026)
 
-| Order | Site | Drafts | Deadline that matters |
-|---|---|---|---|
-| 1 | Florida | 10 (`drafts/fl/`, excluding the Mutual of Omaha files) | Open enrollment ends Jan 15 |
-| 2 | Texas | 8 (`drafts/tx/`) | Jan 15 |
-| 3 | Illinois | 8 (`drafts/il/`) | Jan 15 |
-| 4 | Pennsylvania | 7 (`drafts/pa/`) | Jan 15 |
-| 5 | California | 6 (`drafts/ca/`) | Open enrollment ends Jan 31 |
-| 6 | Indiana | 9 (`drafts/in/`) | Jan 15 |
+| Order | Site | Live now | Left to do | Deadline |
+|---|---|---|---|---|
+| 1 | Pennsylvania | None of the 7 drafts | Publish all 7 | Open enrollment ends Jan 15 |
+| 2 | Florida | 9 of 10 | Refresh the open enrollment page (it still shows the passed Dec 15 deadline); add the short-term page | Jan 15 |
+| 2 | Texas | All 8 topics | Refresh the open enrollment page (it still shows Dec 15) | Jan 15 |
+| 3 | California | None of the 6 drafts | Publish all 6 | Open enrollment ends Jan 31 |
+| 4 | Indiana | None of the drafts; an older short-term page exists | Publish 8 (skip short-term) | Jan 15 |
+| - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
 
-In every state, publish `open-enrollment-2027`, `no-subsidy-health-insurance-options` and
-`medicare-annual-enrollment` first. The Medicare page covers Medicare Advantage Open Enrollment
-(Jan 1 - Mar 31, 2027).
-
-The Medicare page keeps the slug `medicare-annual-enrollment` on every site. The Florida page is already live
-at that address, and others may be. **Update an existing page in place; never create a second one.**
+Notes from the check:
+- Florida's and Texas's Medicare pages were already updated by hand (annual enrollment closed, 2027 Part B figures).
+  Leave them as they are. Texas's lives at `/medicare/medicare-annual-enrollment/`.
+- Texas's ICHRA and short-term pages are older pages (`/texas-group-insurance/ichra/`, `/short-term-health-insurance/`),
+  not from the drafts. Leave them.
+- Never create a second page for a topic that already has one. Update in place, or stop and ask.
 
 The help center article (`drafts/help/medigap-birthday-rule-by-state.html`) goes into Zendesk by hand: paste it
 into the article editor's source view. Confirm the cells marked "confirm" first.
 
 ---
 
-## Florida
+## Refreshing a live open enrollment page (Florida, Texas)
+
+Use this for any live `open-enrollment-2027` page that still lists December 15. Florida uses the
+floridahealthagents-page-builder skill; Texas uses ihealthagents-page-builder.
 
 ```
-Publish the Florida drafts in drafts/fl/ to floridahealthagents.com using the
-floridahealthagents-page-builder skill (Chrome, logged-in wp-admin, WP REST API).
-Skip mutual-of-omaha.html and mutual-of-omaha-medicare.html; they are handled
-separately.
-
-Do open-enrollment-2027, no-subsidy-health-insurance-options and
-medicare-annual-enrollment first.
-
-For each file:
-- Read the header comment for the page title, slug, suggested parent, SEO title
-  and meta description.
-- Search the site first (pages, status=any) for an existing page on the same
-  topic. For medicare-annual-enrollment, the page already exists: update its
-  content in place, keep its slug and status, and show me a preview link before
-  saving. For anything else, if a page exists, stop and ask me.
-- Create new pages as DRAFTS (never publish), with the body in a Divi Code
-  module, page layout et_no_sidebar, and the slug from the header.
-- Do not change navigation menus.
-
-When done, give me a table: page title, draft ID, preview link, and the SEO
-title and meta description I need to paste into Yoast by hand.
+git pull. Using the <skill> skill in my logged-in Chrome, on <site>:
+Find the live page with slug open-enrollment-2027. Fetch its content.raw with
+?context=edit and keep its existing wrapper (Divi section/code module or block
+markup) exactly. Inside it, replace the page's style block, content and JSON-LD
+with the ones from drafts/<state>/open-enrollment-2027.html (everything after the
+header comment). Keep the slug, title and published status. Set the Yoast meta
+description to the one in the file header if Yoast's REST fields accept it;
+otherwise give it to me to paste.
+Save, then load the live page with a cache-busting query string and confirm it
+leads with the January 15 deadline and no longer mentions December 15.
+Give me the live link. Change nothing else.
 ```
 
-## Texas
+## Florida: add the short-term page
 
 ```
-Publish the Texas drafts in drafts/tx/ to texashealthagents.com using the
-ihealthagents-page-builder skill (Chrome, logged-in wp-admin, WP REST API).
-
-Do open-enrollment-2027, no-subsidy-health-insurance-options and
-medicare-annual-enrollment first.
-
-For each file:
-- Read the header comment for the page title, slug, suggested parent, SEO title
-  and meta description.
-- Search the site first (pages, status=any) for an existing page on the same
-  topic. If medicare-annual-enrollment already exists, update its content in
-  place and keep its slug and status. For anything else, if a page exists, stop
-  and ask me.
-- Create new pages as DRAFTS (never publish), with the body in a Divi Code
-  module, page layout et_no_sidebar, and the slug from the header.
-- Do not change navigation menus.
-
-When done, give me a table: page title, draft ID, preview link, and the SEO
-title and meta description I need to paste into Yoast by hand.
+git pull. Using the floridahealthagents-page-builder skill in my logged-in
+Chrome, create drafts/fl/short-term-health-insurance.html on
+floridahealthagents.com as a DRAFT page: title, slug, parent, SEO title and meta
+description from the file's header comment; body in a Divi Code module; page
+layout et_no_sidebar; menus untouched. Search for an existing short-term page
+first (status=any) and stop and ask me if one exists. Preview it (one H1, CSS
+applies, FAQ toggles open) and give me the preview link.
 ```
 
 ## Illinois
 
-```
-Publish the Illinois drafts in drafts/il/ to ilhealthagents.com using the
-ihealthagents-page-builder skill (Chrome, logged-in wp-admin, WP REST API).
-
-Do open-enrollment-2027, no-subsidy-health-insurance-options and
-medicare-annual-enrollment first.
-
-For each file:
-- Read the header comment for the page title, slug, suggested parent, SEO title
-  and meta description.
-- Search the site first (pages, status=any) for an existing page on the same
-  topic. If medicare-annual-enrollment already exists, update its content in
-  place and keep its slug and status. For anything else, if a page exists, stop
-  and ask me.
-- Create new pages as DRAFTS (never publish), with the body in a Divi Code
-  module, page layout et_no_sidebar, and the slug from the header.
-- Do not change navigation menus.
-
-When done, give me a table: page title, draft ID, preview link, and the SEO
-title and meta description I need to paste into Yoast by hand.
-```
-
-Illinois has no short-term page (banned in Illinois since 2025). The birthday rule and Medicare pages use the
-Medicare line, 312.800.0751.
+Done. All Illinois pages are live and current as of December 28, 2026. Illinois has no short-term page (banned in
+Illinois since 2025), and its ICHRA page is the existing `/group-insurance/ichra/`.
 
 ## Pennsylvania
 
@@ -126,9 +85,7 @@ page HTML, so for each file:
 - Read the header comment for the page title, slug, suggested parent, SEO title
   and meta description.
 - Search the site first (pages, status=any) for an existing page on the same
-  topic. If medicare-annual-enrollment already exists, update its content in
-  place and keep its slug and status. For anything else, if a page exists, stop
-  and ask me.
+  topic (none of these existed on December 28). If one exists, stop and ask me.
 - For new pages, clone the closest live sibling page (same template, baked-in
   header/footer, Divi 5 block format), keep its header, breadcrumb style and
   footer, and replace the main content with the draft body. Set the breadcrumb
@@ -197,9 +154,11 @@ logged-in Chrome and report back before creating anything:
   open enrollment, Medicare enrollment, HIP, short-term, ICHRA, hospital
   indemnity, critical illness or final expense
 
-Then, after I confirm, for each of the 9 files (start with open-enrollment-2027,
+Then, after I confirm, for each of the 8 files other than
+short-term-health-insurance.html (the site already has a short-term page at
+/short-term-health-insurance/; leave it alone). Start with open-enrollment-2027,
 no-subsidy-health-insurance-options, losing-hip-coverage and
-medicare-annual-enrollment, because open enrollment ends January 15):
+medicare-annual-enrollment, because open enrollment ends January 15:
 - Use the page title, slug, parent, SEO title and meta description from the
   file's header comment.
 - If a page on the same topic exists, stop and ask me.
