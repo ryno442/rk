@@ -30,7 +30,9 @@ SITE = "https://ilhealthagents.com"
 TEL, PHONE = "+13128000751", "312.800.0751"  # Medicare line, always a tel: link
 BASE_COLORS = ("#0f3d1e", "#1a6b34", "#2e9b3f")  # colors in template/style.html, swapped per carrier
 
-# name: "Organization Marketing Name" in the landscape file. own_h1: True puts breadcrumb + H1
+# name: the carrier as shown on the page, and its "Organization Marketing Name" in the landscape
+# file unless org gives a different one. plan_notes: a sourced note shown on one plan's card.
+# A carrier with three plans or fewer gets a card for every plan instead of a top three. own_h1: True puts breadcrumb + H1
 # in the content (page whose theme title is hidden); False leaves the H1 to the theme.
 CARRIERS = {
     "unitedhealthcare": dict(
@@ -43,6 +45,24 @@ CARRIERS = {
                   'target="_blank" rel="noopener">UnitedHealthcare Medicare Advantage site</a>'),
         crumbs=[("Carriers", "/carriers/")],
         metadesc="Compare the 3 most popular 2027 UnitedHealthcare Medicare Advantage plans in Illinois: counties, star ratings and costs for every plan. Call 312.800.0751.",
+    ),
+    "bluecross": dict(
+        name="Blue Cross", org="Blue Cross and Blue Shield of IL, NM", colors=("#0a2a4e", "#0d4a8a", "#0a66c2"),
+        logo=("/wp-content/uploads/2023/10/BCBS.png", 90, 60),
+        own_h1=True, row_width="92%",
+        # 2026 figures: CY2026 landscape file (12 MA-PD plans, 100 counties). ANNUAL UPDATE or remove.
+        intro=("A Smaller Service Area for {year}",
+               "Blue Cross and Blue Shield of Illinois offered 12 Medicare Advantage plans with drug coverage in 100 "
+               "Illinois counties for 2026. For {year}, the CMS plan file lists {n_plans} {types} plans in "
+               "{county_list} counties. If your 2026 Blue Cross plan is not listed here, call "
+               "<a href=\"tel:+13128000751\">312.800.0751</a> and we will go through what is available at your address. "
+               "Health Care Service Corporation, the parent company of Blue Cross and Blue Shield of Illinois, also "
+               "offers <a href=\"/carriers/healthspring/medicare-advantage/\">HealthSpring Medicare Advantage plans</a> "
+               "in Illinois."),
+        plan_notes={"H3822-001": "<b>Changed for 2027:</b> this plan was Blue Cross Medicare Advantage Basic (HMO) in 2026 and served 8 counties. For 2027 it is an HMO-POS plan in Cook, DuPage, Kane and Will. The plan ID is the same, but check the 2027 benefits before you decide."},
+        provider="in the Blue Cross and Blue Shield of Illinois provider finder",  # no verified Medicare Advantage finder URL yet
+        crumbs=[("Carriers", "/carriers/"), ("BlueCross BlueShield of Illinois", "/carriers/bluecross-blueshield-illinois/")],
+        metadesc="Compare the 2027 Blue Cross Medicare Advantage plans in Illinois: counties served, star ratings, premiums and out-of-pocket maximums. Call 312.800.0751.",
     ),
     "healthspring": dict(
         name="HealthSpring", colors=("#0a2a4e", "#0d4a8a", "#0a66c2"),
@@ -140,10 +160,11 @@ def stars_html(s):
 def build(key, landscape, enrollment):
     cfg = CARRIERS[key]
     C = cfg["name"]
-    ma = load_plans(landscape, enrollment, C)
+    ma = load_plans(landscape, enrollment, cfg.get("org", C))
     counties = sorted(set(c for p in ma for c in p["counties"]))
     NP, NC = len(ma), len(counties)
     top = sorted(ma, key=lambda p: -p["enroll"])[:3]
+    few = NP <= 3  # every plan gets a card, so no "top 3" wording and no second table
     enr_short = ENROLL_MONTH.split()[0][:3] + " " + ENROLL_MONTH.split()[1]
     aid = lambda p: "plan-" + p["id"].lower()
     tel = '<a href="tel:%s">%s</a>' % (TEL, PHONE)
@@ -156,32 +177,39 @@ def build(key, landscape, enrollment):
     logo, lw, lh = cfg["logo"]
 
     o = ['<div id="ma-wrap">' + style]
-    o.append('<div class="ma-band"><div class="ma-bandin"><div class="ma-logo"><img src="%s%s" alt="%s logo" width="%d" height="%d"></div><h2>%s Medicare Advantage Plans in %s</h2><p class="ma-bsub">Enter your ZIP to compare %d Medicare Advantage plans with drug coverage in your county. Takes about a minute, and no contact details are needed.</p><div class="ma-zrow"><input id="maZip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code"><button id="maZipBtn" type="button">See my plans</button></div><div class="ma-zerr" id="maZipErr">Please enter a valid 5 digit ZIP code.</div><p class="ma-bphone">%s <span>Talk to a licensed %s Medicare agent</span></p><p class="ma-blink"><a href="#ma-plans">or see the 3 most popular %s plans</a></p></div></div>' % (SITE, logo, C, lw, lh, C, STATE, YEAR, tel, STATE, C))
+    o.append('<div class="ma-band"><div class="ma-bandin"><div class="ma-logo"><img src="%s%s" alt="%s logo" width="%d" height="%d"></div><h2>%s Medicare Advantage Plans in %s</h2><p class="ma-bsub">Enter your ZIP to compare %d Medicare Advantage plans with drug coverage in your county. Takes about a minute, and no contact details are needed.</p><div class="ma-zrow"><input id="maZip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code"><button id="maZipBtn" type="button">See my plans</button></div><div class="ma-zerr" id="maZipErr">Please enter a valid 5 digit ZIP code.</div><p class="ma-bphone">%s <span>Talk to a licensed %s Medicare agent</span></p><p class="ma-blink"><a href="#ma-plans">or see the %s%s plans</a></p></div></div>' % (SITE, logo, C, lw, lh, C, STATE, YEAR, tel, STATE, "" if few else "3 most popular ", C))
     o.append('<div class="ma-trust"><div><b>%s licensed agents</b>Independent Health Agents</div><div><b>%d %s plans with drug coverage</b>Serving %d %s counties for %d</div><div><b>Free help, no obligation</b>Agents are paid by carriers, not by you</div></div><p class="ma-src" style="margin:8px 0 30px">Not connected with or endorsed by the U.S. government or the federal Medicare program.</p>' % (STATE, NP, C, NC, STATE, YEAR))
     if cfg.get("intro"):
         types = sorted(set(p["type"] for p in ma))
-        o.append('<div class="ma-sec"><h2>%s</h2><p>%s</p></div>' % (cfg["intro"][0], cfg["intro"][1].format(
-            year=YEAR, types=", ".join(types[:-1]) + " and " + types[-1] if len(types) > 1 else types[0],
+        o.append('<div class="ma-sec"><h2>%s</h2><p>%s</p></div>' % (cfg["intro"][0].format(year=YEAR), cfg["intro"][1].format(
+            year=YEAR, n_plans=NP, types=", ".join(types[:-1]) + " and " + types[-1] if len(types) > 1 else types[0],
             county_list=", ".join(counties[:-1]) + " and " + counties[-1])))
-    o.append('<div class="ma-sec" id="ma-plans"><h2>The 3 Most Popular %s Plans in %s</h2><p>We ranked %s plans with drug coverage (MAPD) by %s enrollment in the latest CMS monthly enrollment report (%s) and kept the three that are still offered for %d. Premiums are the %d monthly plan premium including Part D drug coverage, in addition to your Part B premium.%s</p><div class="ma-tblwrap"><table class="ma-tbl"><thead><tr><th>Plan</th><th>Type</th><th>%d counties</th><th>%d star rating</th><th>Monthly premium</th><th>Max out-of-pocket</th></tr></thead><tbody>' % (C, STATE, C, STATE, ENROLL_MONTH, YEAR, YEAR, cfg.get("rank_note", ""), YEAR, YEAR))
+    if few:
+        lead = '<h2>%s Medicare Advantage Plans in %s for %d</h2><p>%s offers %d plans with drug coverage (MAPD) in %s for %d, listed here by %s enrollment in the latest CMS monthly enrollment report (%s).' % (C, STATE, YEAR, C, NP, STATE, YEAR, STATE, ENROLL_MONTH)
+    else:
+        lead = '<h2>The 3 Most Popular %s Plans in %s</h2><p>We ranked %s plans with drug coverage (MAPD) by %s enrollment in the latest CMS monthly enrollment report (%s) and kept the three that are still offered for %d.' % (C, STATE, C, STATE, ENROLL_MONTH, YEAR)
+    o.append('<div class="ma-sec" id="ma-plans">%s Premiums are the %d monthly plan premium including Part D drug coverage, in addition to your Part B premium.%s</p><div class="ma-tblwrap"><table class="ma-tbl"><thead><tr><th>Plan</th><th>Type</th><th>%d counties</th><th>%d star rating</th><th>Monthly premium</th><th>Max out-of-pocket</th></tr></thead><tbody>' % (lead, YEAR, cfg.get("rank_note", ""), YEAR, YEAR))
     for p in top:
         o.append('<tr><td><a href="#%s">%s</a><br><span class="ma-q">%s</span></td><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (aid(p), esc(p["name"]), p["id"], p["type"], len(p["counties"]), stars_html(p["star"])[0], money(p["prem"]), money(p["moop"])))
     o.append("</tbody></table></div></div>")
     for i, p in enumerate(top, 1):
         st, lab = stars_html(p["star"])
         rated = '<p class="ma-q" style="margin-top:8px">%s out of 5, published by CMS on %s.</p>' % (lab, STARS_DATE) if lab else ""
-        o.append('<section class="ma-plan" id="%s"><div class="ma-ph"><div><span class="ma-rank">#%d by %s enrollment</span><h3>%s</h3></div><span class="ma-pid">Plan ID: %s</span></div>' % (aid(p), i, STATE, esc(p["name"]), p["id"]))
+        o.append('<section class="ma-plan" id="%s"><div class="ma-ph"><div><span class="ma-rank">%s</span><h3>%s</h3></div><span class="ma-pid">Plan ID: %s</span></div>' % (aid(p), "#%d by %s enrollment" % (i, STATE) if p["enroll"] else "No %s enrollment reported yet" % STATE, esc(p["name"]), p["id"]))
+        if p["id"] in cfg.get("plan_notes", {}):
+            o.append('<div class="ma-note">%s</div>' % cfg["plan_notes"][p["id"]])
         o.append('<div class="ma-boxes"><div class="ma-box"><h4>%d counties served in %d</h4><ul class="ma-cnty">%s</ul></div>' % (len(p["counties"]), YEAR, "".join("<li>%s</li>" % esc(c) for c in p["counties"])))
         o.append('<div class="ma-box"><h4>%d CMS Star Rating</h4>%s%s</div>' % (YEAR, st, rated))
         o.append('<div class="ma-box"><h4>Monthly premium</h4><div class="ma-big">%s</div><p class="ma-q">Plan premium with drug coverage, %d</p></div></div>' % (money(p["prem"]), YEAR))
-        o.append('<table class="ma-det"><tbody><tr><td>Plan type</td><td>%s</td></tr><tr><td>Part C (medical) premium</td><td>%s</td></tr><tr><td>Drug coverage (Part D)</td><td>Included. Annual drug deductible: %s</td></tr><tr><td>In-network maximum out-of-pocket</td><td>%s</td></tr><tr><td>%s enrollment (%s)</td><td>%s members</td></tr></tbody></table>' % (p["type"], money(p["partc"]), money(p["ded"]), money(p["moop"]), STATE, enr_short, "{:,}".format(p["enroll"])))
+        o.append('<table class="ma-det"><tbody><tr><td>Plan type</td><td>%s</td></tr><tr><td>Part C (medical) premium</td><td>%s</td></tr><tr><td>Drug coverage (Part D)</td><td>Included. Annual drug deductible: %s</td></tr><tr><td>In-network maximum out-of-pocket</td><td>%s</td></tr><tr><td>%s enrollment (%s)</td><td>%s</td></tr></tbody></table>' % (p["type"], money(p["partc"]), money(p["ded"]), money(p["moop"]), STATE, enr_short, "{:,} members".format(p["enroll"]) if p["enroll"] else "None reported"))
         o.append('<div class="ma-note">%s</div></section>' % NOTE[p["type"]])
-    o.append('<div class="ma-sec"><h2>All %s Medicare Advantage Plans in %s for %d</h2><p>%s offers %d plans with drug coverage across %d %s counties. Which plans you can enroll in depends on the county you live in, so use the ZIP tool at the top of the page or call us.%s</p><div class="ma-tblwrap"><table class="ma-tbl"><thead><tr><th>Plan</th><th>Type</th><th>Counties</th><th>Monthly premium</th><th>Max out-of-pocket</th></tr></thead><tbody>' % (C, STATE, YEAR, C, NP, NC, STATE, cfg.get("all_note", "")))
-    for p in top + sorted([p for p in ma if p not in top], key=lambda p: (p["name"], p["id"])):
-        tag = ' <span class="ma-tag">Popular pick</span>' if p in top else ""
-        cn = ", ".join(p["counties"]) if len(p["counties"]) <= 7 else "%d counties" % len(p["counties"])
-        o.append('<tr><td>%s%s<br><span class="ma-q">%s</span></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(p["name"]), tag, p["id"], p["type"], esc(cn), money(p["prem"]), money(p["moop"])))
-    o.append("</tbody></table></div></div>")
+    if not few:
+        o.append('<div class="ma-sec"><h2>All %s Medicare Advantage Plans in %s for %d</h2><p>%s offers %d plans with drug coverage across %d %s counties. Which plans you can enroll in depends on the county you live in, so use the ZIP tool at the top of the page or call us.%s</p><div class="ma-tblwrap"><table class="ma-tbl"><thead><tr><th>Plan</th><th>Type</th><th>Counties</th><th>Monthly premium</th><th>Max out-of-pocket</th></tr></thead><tbody>' % (C, STATE, YEAR, C, NP, NC, STATE, cfg.get("all_note", "")))
+        for p in top + sorted([p for p in ma if p not in top], key=lambda p: (p["name"], p["id"])):
+            tag = ' <span class="ma-tag">Popular pick</span>' if p in top else ""
+            cn = ", ".join(p["counties"]) if len(p["counties"]) <= 7 else "%d counties" % len(p["counties"])
+            o.append('<tr><td>%s%s<br><span class="ma-q">%s</span></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(p["name"]), tag, p["id"], p["type"], esc(cn), money(p["prem"]), money(p["moop"])))
+        o.append("</tbody></table></div></div>")
     o.append('<div class="ma-sec"><h2>Check Your Doctors and Hospital Before You Enroll</h2><p>Networks are specific to each plan and county. Look up your primary care doctor, specialists and hospital %s, or call %s and we will check for you. We do not charge for this service, and the plan costs the same through us as it does directly.</p></div>' % (cfg["provider"], tel))
     o.append('<div class="ma-sec"><h2>Get Help Choosing a %s Plan</h2><p>Plan details, networks and county availability change each year. A licensed %s agent can compare these plans with the other Medicare Advantage carriers available where you live.</p><div class="ma-cta"><a class="ma-btn" href="tel:%s">Call %s</a><a class="ma-btn alt" href="/medicare-appointment/">Have an Agent Call Me</a></div></div>' % (C, STATE, TEL, PHONE))
     o.append('<p class="ma-src">We do not offer every plan available in your area. Please contact Medicare.gov, 1-800-MEDICARE, or your local State Health Insurance Assistance Program (SHIP) to get information on all of your options. This page lists %s plans from CMS public data and is not an official plan document. Star ratings are the %d overall ratings published by CMS on %s. Plan year %d benefits and costs are from the CMS landscape file updated %s and are subject to change. Enrollment is from the CMS %s monthly enrollment report, which leaves out counties where a plan has 10 or fewer members.</p></div>' % (C, YEAR, STARS_DATE, YEAR, LANDSCAPE_DATE, ENROLL_MONTH))
@@ -191,7 +219,10 @@ def build(key, landscape, enrollment):
     items = [{"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs, 1)]
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": C + " Medicare Advantage"})
     q = lambda n, t: {"@type": "Question", "name": n, "acceptedAnswer": {"@type": "Answer", "text": t}}
-    faq = [q("What are the most popular %s Medicare Advantage plans in %s?" % (C, STATE),
+    faq = [q("Which %s Medicare Advantage plans are offered in %s for %d?" % (C, STATE, YEAR),
+             "%s offers %d Medicare Advantage plans with drug coverage in %s for %d: %s." % (C, NP, STATE, YEAR, ", ".join("%s (%s)" % (p["name"], p["id"]) for p in top)))
+           if few else
+           q("What are the most popular %s Medicare Advantage plans in %s?" % (C, STATE),
              "By %s enrollment, the three most popular %s plans with drug coverage that are still offered for %d are %s." % (STATE, C, YEAR, ", ".join("%s (%s)" % (p["name"], p["id"]) for p in top)))]
     if cfg.get("extra_faq"):
         faq.append(q(*cfg["extra_faq"]))
@@ -224,6 +255,8 @@ def build(key, landscape, enrollment):
     payload = dict(title=title, content=content, meta={
         "_yoast_wpseo_title": seo_title, "_yoast_wpseo_metadesc": cfg["metadesc"],
         "_yoast_wpseo_focuskw": "%s Medicare Advantage %s" % (C, STATE)})
+    if cfg["own_h1"]:
+        payload["meta"].update({"_et_pb_use_builder": "on", "_et_gb_content_width": "1280"})  # hides the theme title
     preview = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                "<style>body{font-family:Arial,sans-serif;margin:20px}</style></head><body>" + code + "</body></html>")
     summary = "%s: %d plans, %d counties, top 3 %s" % (C, NP, NC, [(p["id"], p["enroll"]) for p in top])

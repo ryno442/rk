@@ -6,7 +6,7 @@ member count on these pages comes from two CMS files. Nothing is typed in by han
 
 | Script | Use it for |
 |---|---|
-| `build_ma_page.py` | Generate a whole page for a carrier (UnitedHealthcare, HealthSpring). |
+| `build_ma_page.py` | Generate a whole page for a carrier (UnitedHealthcare, HealthSpring, Blue Cross). |
 | `refresh_enrollment.py` | Check a hand-edited page (Humana, Aetna, Wellcare, Devoted) against CMS and update its member counts. |
 
 Neither script touches the website. They write files; you post them.
@@ -44,7 +44,10 @@ curl -X POST -H "Content-Type: application/json" \
 ```
 
 Existing page: POST the same file to `/wp-json/wp/v2/pages/<id>`.
-Page ids: UnitedHealthcare 20027, HealthSpring 18915.
+Page ids: UnitedHealthcare 20027, HealthSpring 18915, Blue Cross 17651.
+
+A carrier with three plans or fewer gets a card for every plan instead of a
+"3 most popular" section and a second table.
 
 To add a carrier, add an entry to `CARRIERS`. `name` must be the carrier's
 "Organization Marketing Name" exactly as the landscape file spells it.
