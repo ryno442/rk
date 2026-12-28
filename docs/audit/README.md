@@ -1,6 +1,6 @@
 # Site audit summary (December 28, 2026)
 
-Read-only crawl of all six sites with `tools/site_audit.py`: every page in each Yoast sitemap, and every internal link
+Read-only crawl of all ten sites (the original six, then Arizona, Colorado, Ohio and Wisconsin) with `tools/site_audit.py`: every page in each Yoast sitemap, and every internal link
 on those pages. Full per-site reports are in this folder. External websites couldn't be checked from the audit
 environment, so links that leave a site are listed but not tested.
 
@@ -71,6 +71,44 @@ CMS published the 2027 figures on November 17, 2026: Part A deductible **$1,776*
 - **Links that forward to other websites:** Illinois `/carriers/bluecross-blueshield-illinois/blue-extras-discount-program/`
   goes to Blue365, and Texas `/mutualofomaha/medicare-supplement-application.pdf` goes to applyformedsupp.com. Open each
   once in a browser to make sure the destination still works.
+
+## Arizona, Colorado, Ohio and Wisconsin (audited December 28)
+
+Same crawl, run later the same day. Reports: `arizonahealthagents.com.md`, `coloradohealthagents.com.md`,
+`ohiohealthagents.com.md`, `wisconsinhealthagents.com.md`. No real broken links or broken sitemap pages on any of the
+four.
+
+**Fix first**
+- **Ohio carrier pages give the wrong deadlines.** Ohio uses HealthCare.gov, where open enrollment now ends
+  **January 31, 2027**. `/insurance-carriers/amerihealth-caritas-next/` says it ends January 15 and gives the passed
+  December 15 deadline; `/insurance-carriers/caresource/` says open enrollment runs "November 1 through December 15,
+  2026". Check Ohio's other carrier pages for "January 15" too.
+- **Arizona Medigap pages use 2026 figures** ($1,736 Part A and $283 Part B deductibles) on 9 pages:
+  `/medicare/`, the Mutual of Omaha overview and Plan A, F, G and N pages, and the BCBSAZ overview, Plan F, G and N
+  pages. 2027 figures: $1,776 and $292. The Mutual of Omaha pages match Indiana's layout, so the rules in
+  `docs/in-page-updates.md` cover most of them; the BCBSAZ pages and Plan F's "The Part A deductible for 2026 is
+  $1,736" need their own edits. Afterwards, no page should contain `$1,736` or `$283`.
+
+**Check**
+- Colorado `/carriers/`: says Cigna won't offer individual plans in Colorado after the 2026 plan year. If that's
+  done, reword it ("Cigna no longer offers...") and drop "enroll now to lock in coverage".
+- Arizona `/oscar-health/` describes "Oscar's 2026 plans"; Ohio `/antidote-health-ohio/` cites the 2026 directory.
+  Update to 2027 if the plan data has been refreshed.
+- Arizona `/dentalplans/` and `/dentalplans/humana-dental/` show "2026 rates".
+- Wisconsin `/group-insurance/` lists December 15, 2026 in a dates timeline; make sure it doesn't read as an
+  upcoming deadline.
+
+**Fix when convenient**
+- Missing H1s: Colorado 10 pages (including `/short-term-health-insurance/` and `/colorado-hospital-insurance-guide/`),
+  Arizona `/individual-health-insurance/`, Wisconsin `/category/guides/`. Ohio's 7 appointment and contact pages
+  have 2 H1s each.
+- Colorado: the Mutual of Omaha Plan N page has the title "Mutual of Omaha Plan G".
+- Missing meta descriptions: Ohio `/insurance-carriers/anthem-medicare-plans/` and `/subsidy-cliff-calculator/`.
+
+**Not problems**
+- Wisconsin's six "403" pages load normally (200). The site's BlogVault firewall blocked the crawler partway through
+  for making too many requests. Re-run Wisconsin's audit from the Mac, or more slowly, if a clean report is wanted.
+- Colorado `/carriers/rocky-mountain-health/` mentions December 15 only to say that deadline has passed, which is correct.
 
 ## Not problems
 
