@@ -22,6 +22,8 @@ Last updated December 28, 2026, after checking each live site.
 | 3 | California | None of the 6 drafts | Publish all 6 | Open enrollment ends Jan 31 |
 | 4 | Indiana | None of the drafts; an older short-term page exists | Publish 8 (skip short-term) | Jan 31 (HealthCare.gov, extended) |
 | - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
+| 5 | Colorado | None of the 7 drafts | Publish all 7 | Open enrollment ends Jan 15 (Connect for Health Colorado) |
+| 6 | Arizona, Ohio, Wisconsin | None of the drafts (6, 6 and 7) | Publish all | Jan 31 (HealthCare.gov, extended) |
 
 Open enrollment end dates (confirmed December 28, 2026): **HealthCare.gov (Texas, Florida, Indiana) was extended to
 January 31, 2027** by CMS on December 15; Pennie (Pennsylvania) and Get Covered Illinois end January 15; Covered
@@ -182,6 +184,60 @@ future sessions don't have to rediscover it.
 Before publishing `losing-hip-coverage`, check the FSSA HIP page for changes to the work requirements, which took
 effect January 1, 2027. If Indiana's birthday window runs to 31 days after the birthday rather than 60 days
 total, fix the Indiana birthday rule section in `tools/build_drafts.py` first.
+
+---
+
+## Arizona, Colorado, Ohio and Wisconsin
+
+Drafts added December 28, 2026, in `drafts/az/`, `drafts/co/`, `drafts/oh/` and `drafts/wi/`. All four sites run
+Divi, have `/contact-us/`, and already have a short-term page, so no short-term draft was made. Arizona and Ohio
+already have ICHRA pages, so only Colorado and Wisconsin get one. Do **Colorado first**: its open enrollment ends
+January 15. Run one site per fresh session, replacing SITE, DOMAIN, FOLDER and PHONE:
+
+| SITE | DOMAIN | FOLDER | PHONE (header) |
+|---|---|---|---|
+| Colorado | coloradohealthagents.com | drafts/co/ | (855) 847-7020 |
+| Arizona | arizonahealthagents.com | drafts/az/ | (855) 847-7020 |
+| Ohio | ohiohealthagents.com | drafts/oh/ | (330) 800-5931 |
+| Wisconsin | wisconsinhealthagents.com | drafts/wi/ | (855) 847-7020 |
+
+```
+Publish the SITE drafts in FOLDER to DOMAIN.
+There is no page-builder skill for this site, so first inspect it in my
+logged-in Chrome and report back before creating anything:
+- confirm the theme is Divi, and whether the REST API works with a nonce from
+  /wp-admin/admin-ajax.php?action=rest-nonce, or from wpApiSettings on post-new.php
+- confirm /contact-us/ exists and the header phone is PHONE
+- the main menu's Medicare, Individual and Group parents, and any existing pages
+  on open enrollment, subsidies, Medicare enrollment, ICHRA, hospital indemnity,
+  critical illness or final expense (the site already has hospital, short-term
+  and carrier pages; list them)
+
+Then, after I confirm, for each file in FOLDER, starting with
+open-enrollment-2027, no-subsidy-health-insurance-options and
+medicare-annual-enrollment:
+- Use the page title, slug, parent, SEO title and meta description from the
+  file's header comment.
+- If a page on the same topic exists, stop and ask me.
+- Create it as a DRAFT only, in one Divi Code module. No sidebar. The WP title
+  is the H1, so don't add another.
+- Don't change menus, footer or widgets.
+- Preview and confirm: one H1, the CSS applies, the FAQ toggles open.
+
+When done, give me a table: page title, draft ID, preview link, and the SEO
+title and meta description to paste into Yoast. Also write what you learned
+about the site into a short new skill, <site>healthagents-page-builder, so
+future sessions don't have to rediscover it.
+```
+
+Check before publishing:
+- **Colorado and Ohio hospital pages.** Colorado has `/colorado-hospital-insurance-guide/` and Ohio has
+  `/faq/hospital-guide/`. If either already covers hospital indemnity, skip the `hospital-indemnity-insurance`
+  draft for that site. (Arizona's hospital guide is a network guide, so its draft is still needed.)
+- **Ohio short-term terms.** The drafts say only that terms depend on the carrier. If Ohio's short-term page
+  states a firm limit, add it to Ohio's `stm_note` in `tools/build_drafts.py` and rebuild.
+- **Wisconsin Medigap.** Wisconsin's Medicare page explains that Wisconsin uses a Basic Plan with riders instead
+  of lettered plans. Keep that section.
 
 ---
 
