@@ -48,6 +48,9 @@ California. Texas, Florida and Indiana pages that say open enrollment ends Janua
 
 ## Fix next: 2026 Medicare figures on 2027 pages
 
+Ready to apply: `drafts/ca/2027-medicare-numbers.html` (California's article, updated in place) and
+`docs/in-page-updates.md` (exact find-and-replace rules and a Mac prompt for the five Indiana pages).
+
 CMS published the 2027 figures on November 17, 2026: Part A deductible **$1,776** (was $1,736), Part B deductible
 **$292** (was $283), Part B premium **$209.40** (was $202.90), Part D out-of-pocket cap **$2,400** (was $2,100).
 
