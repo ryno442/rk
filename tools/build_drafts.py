@@ -22,7 +22,7 @@ SITES = {
         mphone="(972) 666-0578 ext. 2", mtel="+19726660578,2",  # comma pause auto-dials ext. 2
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027",
+        oe="November 1, 2026 through January 31, 2027",
         stm=True,
         stm_note=("Texas allows short-term plans, but most policies sold in Texas today run only a few "
                   "months. Ask us what terms are available on your start date."),
@@ -48,7 +48,7 @@ SITES = {
         mphone="(312) 726-6565", mtel="+13127266565",
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027",
+        oe="November 1, 2026 through January 31, 2027",
         stm=True,
         stm_note=("Florida law allows short-term plans with initial terms under 12 months and up to "
                   "36 months in total, but each carrier sets its own limits, and many sell shorter terms."),
@@ -87,7 +87,7 @@ SITES = {
         mphone="(312) 726-6565", mtel="+13127266565",
         contact="/contact-us/",
         exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
-        oe="November 1, 2026 through January 15, 2027",
+        oe="November 1, 2026 through January 31, 2027",
         stm=True,
         stm_note=("Indiana law allows short-term plans with initial terms up to 364 days and up to 36 months "
                   "in total, with at least $2 million in benefits, but each carrier sets its own limits and "
@@ -196,6 +196,8 @@ SUPP_FINE = ('<p class="iha-fine">This is supplemental coverage. It does not cou
 def page_open_enrollment(s):
     ca = s["abbr"] == "CA"
     end = s["oe"].split(" through ")[1]
+    hcgov_ext = (" CMS extended HealthCare.gov open enrollment from January 15 to January 31 this year."
+                 if s["exchange"] == "HealthCare.gov" else "")
     title = f"{YEAR} Open Enrollment in {s['state']}: Dates, Deadlines and What Changed"
     faqs = [
         (f"When is open enrollment for {YEAR} health insurance in {s['state']}?",
@@ -228,7 +230,7 @@ def page_open_enrollment(s):
                    "coverage can mean a state tax penalty on Form FTB 3853.</li>")
     body = f"""
 <p class="iha-lead">Open enrollment for {YEAR} health insurance in {s['state']} ends <strong>{end}</strong>, and plans
-chosen now generally start February 1, {YEAR}. <!-- ANNUAL UPDATE --> This year matters more than most: the extra federal subsidies are gone, many carriers filed rate increases, and
+chosen now generally start February 1, {YEAR}.{hcgov_ext} <!-- ANNUAL UPDATE --> This year matters more than most: the extra federal subsidies are gone, many carriers filed rate increases, and
 the rules for paying back subsidies got stricter. Here is what changed and how to avoid a surprise bill.</p>
 
 <h2>Key {YEAR} dates</h2>

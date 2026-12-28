@@ -31,8 +31,12 @@ still ends January 15. Illinois pages should say so until December 31. Still to 
 ## Fix first: passed deadlines still on live pages
 
 Open enrollment's January 1 deadline (December 15, or December 31 in California) has passed, but these pages still
-tell visitors to act by then. Change them to lead with the final deadline: January 15, 2027, with coverage starting
+tell visitors to act by then. Change them to lead with the final deadline, with coverage starting
 February 1.
+
+Final deadlines: **January 31, 2027 for HealthCare.gov states (Texas, Florida, Indiana)**, extended by CMS on
+December 15 from January 15; January 15 for Pennie (Pennsylvania) and Get Covered Illinois; January 31 for Covered
+California. Texas, Florida and Indiana pages that say open enrollment ends January 15 are now wrong too.
 
 | Site | Pages |
 |---|---|
