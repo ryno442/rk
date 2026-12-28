@@ -78,7 +78,11 @@ Same crawl, run later the same day. Reports: `arizonahealthagents.com.md`, `colo
 `ohiohealthagents.com.md`, `wisconsinhealthagents.com.md`. No real broken links or broken sitemap pages on any of the
 four.
 
+Exact fixes for the Ohio and Arizona items below, with Mac prompts: `docs/oh-az-page-updates.md`.
+
 **Fix first**
+- **Ohio's homepage open enrollment popup** (Divi Supreme popup 6637) still says open enrollment ends January 15 and
+  to enroll by December 15. Every homepage visitor sees it.
 - **Ohio carrier pages give the wrong deadlines.** Ohio uses HealthCare.gov, where open enrollment now ends
   **January 31, 2027**. `/insurance-carriers/amerihealth-caritas-next/` says it ends January 15 and gives the passed
   December 15 deadline; `/insurance-carriers/caresource/` says open enrollment runs "November 1 through December 15,
