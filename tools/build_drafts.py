@@ -95,6 +95,62 @@ SITES = {
         ship=("SHIP (State Health Insurance Assistance Program)", "1-800-452-4800"),
         regulator="Indiana Department of Insurance",
     ),
+    # Sister sites added Dec 28, 2026. Each already has a short-term page (stm_page=False keeps the
+    # generator from drafting another; stm_url points links at the existing one). AZ and OH already
+    # have ICHRA pages, so ICHRA is drafted only for CO and WI. None of these four has a Medigap
+    # birthday rule. Facts checked Dec 28, 2026.
+    "az": dict(
+        name="Arizona Health Agents", domain="arizonahealthagents.com", state="Arizona", abbr="AZ",
+        phone="(855) 847-7020", tel="+18558477020",
+        mphone="(855) 847-7020", mtel="+18558477020",
+        contact="/contact-us/",
+        exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
+        oe="November 1, 2026 through January 31, 2027",
+        stm=True, stm_page=False, stm_url="/short-term-health-insurance/", new_site=True,
+        stm_note=("Arizona allows short-term plans with initial terms under 12 months and up to 36 months in "
+                  "total, but each carrier sets its own limits, and many sell shorter terms."),
+        ship=("SHIP (State Health Insurance Assistance Program)", "1-800-432-4040"),
+        regulator="Arizona Department of Insurance and Financial Institutions",
+    ),
+    "co": dict(
+        name="Colorado Health Agents", domain="coloradohealthagents.com", state="Colorado", abbr="CO",
+        phone="(855) 847-7020", tel="+18558477020",
+        mphone="(855) 847-7020", mtel="+18558477020",
+        contact="/contact-us/",
+        exchange="Connect for Health Colorado", exchange_url="https://connectforhealthco.com/",
+        oe="November 1, 2026 through January 15, 2027",
+        stm=False, stm_page=False, new_site=True,
+        stm_note=("Colorado law limits short-term plans to six months, with no renewal, and no carrier "
+                  "currently sells them here, so they are not a practical option."),
+        ship=("SHIP (State Health Insurance Assistance Program)", "1-888-696-7213"),
+        regulator="Colorado Division of Insurance",
+    ),
+    "oh": dict(
+        name="Ohio Health Agents", domain="ohiohealthagents.com", state="Ohio", abbr="OH",
+        phone="(330) 800-5931", tel="+13308005931",
+        mphone="(330) 800-5931", mtel="+13308005931",
+        contact="/contact-us/",
+        exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
+        oe="November 1, 2026 through January 31, 2027",
+        stm=True, stm_page=False, stm_url="/insurance-applications/short-term-health-plans/", new_site=True,
+        stm_note=("Ohio allows short-term plans, but the terms available depend on the carrier and are often "
+                  "shorter than a year. Ask us what terms are available on your start date."),
+        ship=("OSHIIP (Ohio Senior Health Insurance Information Program)", "1-800-686-1578"),
+        regulator="Ohio Department of Insurance",
+    ),
+    "wi": dict(
+        name="Wisconsin Health Agents", domain="wisconsinhealthagents.com", state="Wisconsin", abbr="WI",
+        phone="(855) 847-7020", tel="+18558477020",
+        mphone="(855) 847-7020", mtel="+18558477020",
+        contact="/contact-us/",
+        exchange="HealthCare.gov", exchange_url="https://www.healthcare.gov/",
+        oe="November 1, 2026 through January 31, 2027",
+        stm=True, stm_page=False, stm_url="/short-term-health-insurance/", new_site=True,
+        stm_note=("Wisconsin law allows short-term plans with initial terms of 12 months or less and up to 18 "
+                  "months in total with one insurer, but each carrier sets its own limits."),
+        ship=("SHIP (State Health Insurance Assistance Program)", "1-800-242-1060"),
+        regulator="Wisconsin Office of the Commissioner of Insurance",
+    ),
 }
 
 CSS = """<style>
@@ -293,7 +349,7 @@ def page_no_subsidy(s):
     stm_block = (f"<h3>Short-term health insurance</h3><p>{s['stm_note']} Short-term plans are medically "
                  f"underwritten, usually exclude pre-existing conditions, and are not ACA coverage, so they "
                  f"fit healthy people bridging a gap, not people managing ongoing care. "
-                 f'<a href="/short-term-health-insurance/">Learn more about short-term plans</a>.</p>'
+                 f'<a href="{s.get("stm_url", "/short-term-health-insurance/")}">Learn more about short-term plans</a>.</p>'
                  if s["stm"] else
                  f"<h3>What about short-term plans?</h3><p>{s['stm_note']}</p>")
     hsa_ca = (" California does not follow federal HSA tax rules, so the state tax savings do not apply on a "
@@ -540,6 +596,13 @@ def page_aep(s):
                 '<a href="https://help.ihealthagents.com/hc/en-us/articles/36287266392343-Can-I-qualify-for-a-'
                 'Medicare-Supplement-Plan-in-Indiana-without-any-medical-questions" target="_blank" '
                 'rel="noopener">Read how the Indiana birthday rule works</a>.</p>')
+    wi_medigap = ""
+    if s["abbr"] == "WI":
+        wi_medigap = ("<h3>Medigap works differently in Wisconsin</h3><p>Wisconsin does not use the lettered "
+                      "Medigap plans (such as Plan G or Plan N) sold in most states. Instead, every Wisconsin "
+                      "Medicare Supplement starts with the same Basic Plan, and you add optional riders, such as "
+                      "Part B deductible or excess charge coverage. There are also lower-premium cost-sharing and "
+                      "high-deductible versions. We can compare Wisconsin plans and riders for you.</p>")
     faqs = [
         (f"When is the Medicare Advantage Open Enrollment Period in {YEAR}?",
          f"January 1 through March 31, {YEAR}. If you are in a Medicare Advantage plan on January 1, you can make "
@@ -603,7 +666,7 @@ $444 a day for days 61-90 and $888 a day for lifetime reserve days; skilled nurs
 guaranteed-issue situations, Medigap carriers can ask health questions and decline you. Federal rules guarantee your
 right in some cases, such as when you joined Medicare Advantage for the first time within the last 12 months, or your
 plan leaves your area. Apply for the supplement, wait for approval, and then switch.</p>
-{bday}
+{bday}{wi_medigap}
 
 <h2>Is your plan working for you?</h2>
 <ul>
@@ -623,7 +686,8 @@ plan leaves your area. Apply for the supplement, wait for approval, and then swi
         seo=f"Medicare Advantage Open Enrollment {YEAR} {s['abbr']}: Jan-Mar",
         meta=(f"Medicare Advantage Open Enrollment runs Jan 1 - Mar 31, {YEAR}. What you can change in "
               f"{s['state']}, {YEAR} Medicare costs, and free agent help."),
-        parent="Under Medicare (keep the existing /medicare-annual-enrollment/ page and slug; replace its content)",
+        parent=("Under Medicare (new page)" if s.get("new_site") else
+                "Under Medicare (keep the existing /medicare-annual-enrollment/ page and slug; replace its content)"),
         sites="all")
 
 
@@ -739,7 +803,7 @@ with the reimbursement tax-free to both of you.</p>
         meta=(f"An ICHRA lets {s['state']} employers reimburse individual health premiums tax-free at a fixed cost. "
               f"How it works, how it compares to group, and next steps."),
         parent="Under Group / Business insurance",
-        sites=["tx", "il", "fl", "in"])
+        sites=["tx", "il", "fl", "in", "co", "wi"])
 
 
 def page_il_birthday(s):
@@ -1040,7 +1104,7 @@ def wanted(page, key):
     if scope == "all":
         return True
     if scope == "stm":
-        return SITES[key]["stm"]
+        return SITES[key]["stm"] and SITES[key].get("stm_page", True)
     return key in scope
 
 
