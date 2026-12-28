@@ -22,6 +22,8 @@ from html.parser import HTMLParser
 UA = "Mozilla/5.0 (compatible; IHA-site-audit/1.0; read-only)"
 WORKERS = 4
 TIMEOUT = 30
+SITE_HOSTS = set()  # set in audit(); redirects leaving these hosts are not followed
+SKIP_LINK = re.compile(r"/social-login/|wp-login\.php|[?&]replytocom=|/wp-admin/|/feed/?$|/xmlrpc\.php", re.I)
 
 # Phrases that were true earlier but are now in the past (checked against today's date in the report).
 STALE = [
@@ -30,7 +32,7 @@ STALE = [
     (r"open enrollment (?:for|in) 2026\b|\b2026 open enrollment", "2026 open enrollment wording"),
     (r"\b(?:for|in) 2025\b|\b2025 (?:plans?|rates?|premiums?)\b", "2025 plan-year wording"),
     (r"\b2026 (?:plans?|rates?|premiums?)\b", "2026 plan wording (check it should not say 2027)"),
-    (r"\$202\.90|\$1,736\b|\$2,100\b", "2026 Medicare figures"),
+    (r"(?<!from )(?<!up from )(?:\$202\.90|\$1,736\b|\$2,100\b)(?! in 2026)", "2026 Medicare figures"),
 ]
 
 
@@ -81,8 +83,12 @@ class PageParser(HTMLParser):
             self._buf.append(data)
 
 
-def fetch(url, method="GET"):
-    """Return (status, final_url, body_text, redirect_hops). Never raises."""
+def fetch(url, method="GET", retry=True):
+    """Return (status, final_url, body_text, redirect_hops). Never raises.
+
+    A redirect to another website stops there and returns status "external redirect".
+    Connection errors are retried once.
+    """
     hops, cur = 0, url
     for _ in range(6):
         req = urllib.request.Request(cur, method=method, headers={"User-Agent": UA})
@@ -95,11 +101,16 @@ def fetch(url, method="GET"):
             if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
                 cur = urllib.parse.urljoin(cur, e.headers["Location"])
                 hops += 1
+                if SITE_HOSTS and urllib.parse.urlparse(cur).netloc.lower() not in SITE_HOSTS:
+                    return "external redirect", cur, "", hops
                 continue
             if e.code == 405 and method == "HEAD":
                 return fetch(url, "GET")
             return e.code, cur, "", hops
         except Exception as e:  # timeouts, resets
+            if retry:
+                time.sleep(3)
+                return fetch(url, method, retry=False)
             return f"ERR {type(e).__name__}", cur, "", hops
     return "ERR too many redirects", cur, "", hops
 
@@ -130,7 +141,7 @@ def sitemap_urls(site):
 
 
 def norm(url, base, site):
-    if not url or url.startswith(("mailto:", "tel:", "javascript:", "sms:", "#", "data:")):
+    if not url or url.startswith(("mailto:", "tel:", "javascript:", "sms:", "#", "data:")) or SKIP_LINK.search(url):
         return None
     u = urllib.parse.urljoin(base, url)
     p = urllib.parse.urlparse(u)
@@ -150,6 +161,7 @@ def visible_text(body):
 
 def audit(site, max_pages):
     t0 = time.time()
+    SITE_HOSTS.update({site, "www." + site})
     pages = sitemap_urls(site)
     if max_pages:
         pages = pages[:max_pages]
@@ -170,7 +182,13 @@ def audit(site, max_pages):
                 pass
             info.update(title=p.title, h1=p.h1, desc=p.meta_desc, noindex=p.noindex, canonical=p.canonical)
             txt = visible_text(body)
-            info["stale"] = sorted({label for rx, label in STALE if re.search(rx, txt, re.I)})
+            hits = []
+            for rx, label in STALE:
+                m = re.search(rx, txt, re.I)
+                if m:
+                    a, b = max(0, m.start() - 60), min(len(txt), m.end() + 60)
+                    hits.append((label, txt[a:b].strip()))
+            info["stale"] = hits
             info["links"] = p.links
         return url, info
 
@@ -211,7 +229,9 @@ def audit(site, max_pages):
 
 
 def write_report(site, pages, page_info, links_from, target_status, external, secs):
-    broken = {t: s for t, s in target_status.items() if not (isinstance(s[0], int) and s[0] < 400)}
+    ext_redirect = {t: s for t, s in target_status.items() if s[0] == "external redirect"}
+    broken = {t: s for t, s in target_status.items()
+              if t not in ext_redirect and not (isinstance(s[0], int) and s[0] < 400)}
     chains = {t: s for t, s in target_status.items() if s[1] >= 2 and isinstance(s[0], int) and s[0] < 400}
     redirected = {t: s for t, s in target_status.items() if s[1] == 1 and isinstance(s[0], int) and s[0] < 400}
     bad_pages = {u: i for u, i in page_info.items() if i["status"] != 200}
@@ -240,6 +260,7 @@ def write_report(site, pages, page_info, links_from, target_status, external, se
          f"| Broken internal links (4xx/5xx/errors) | {len(broken)} targets |",
          f"| Sitemap pages not returning 200 | {len(bad_pages)} |",
          f"| Internal links through 2+ redirects | {len(chains)} |",
+         f"| Internal links that redirect to another website (not checked) | {len(ext_redirect)} |",
          f"| Internal links through 1 redirect | {len(redirected)} |",
          f"| Pages with stale dates or figures | {len(stale)} |",
          f"| Pages without a meta description | {len(no_desc)} |",
@@ -270,12 +291,25 @@ def write_report(site, pages, page_info, links_from, target_status, external, se
     L += ["## Stale dates and figures", "",
           "Pages whose visible text still contains past deadlines or older plan-year wording. Check each one.", ""]
     if stale:
-        L += ["| Page | What was found |", "|---|---|"]
-        L += [f"| `{path(u)}` | {'; '.join(s)} |" for u, s in sorted(stale)]
+        L += ["| Page | What was found | Text |", "|---|---|---|"]
+        for u, hits in sorted(stale):
+            for i, (label, snip) in enumerate(hits):
+                snip = snip.replace("|", "/")
+                L.append(f"| {'`' + path(u) + '`' if i == 0 else ''} | {label} | ...{snip}... |")
     else:
         L.append("None found.")
     L.append("")
 
+    if ext_redirect:
+        L += ["## Links that redirect to another website", "",
+              "These addresses on this site forward visitors elsewhere. The destinations could not be checked from "
+              "here; open each once in a browser to confirm it still works.", "",
+              "| Address | Goes to | Linked from |", "|---|---|---|"]
+        for t, s in sorted(ext_redirect.items()):
+            src = sorted(links_from[t])
+            shown = ", ".join(path(x) for x in src[:3]) + (f" and {len(src) - 3} more" if len(src) > 3 else "")
+            L.append(f"| `{path(t)}` | {s[2]} | {shown} |")
+        L.append("")
     if chains:
         L += ["## Redirect chains", "", "Point these links straight at the final address.", "",
               "| Link | Hops | Ends at |", "|---|---|---|"]
