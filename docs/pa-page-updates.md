@@ -6,7 +6,11 @@ content. The "find" text is copied from the live page's HTML on December 28, 202
 Apply them from **Claude Code on Ryan's Mac** with the prompt at the bottom (log in to pahealthagents.com/wp-admin in
 Chrome first). Cloud sessions can't edit the site: they have no WordPress login.
 
-## Ready now
+## Done December 29, 2026 (applied from the cloud session with the PA login)
+
+Sections 1 and 2 below are live: checked on the public pages after saving. Backups of the previous content are in
+the WordPress revisions for pages 107 and 113.
+
 
 ### 1. Highmark group page (page 107, /groups/highmark/)
 
