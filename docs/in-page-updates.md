@@ -15,6 +15,9 @@ indianahealthagents.com/wp-admin in Chrome first).
 
 ## Pages
 
+**Status December 29:** done. The four Medigap pages were already fixed (saved December 28); the Part D page (9748) was
+fixed from the cloud session and checked live.
+
 | Page | ID | What it has |
 |---|---|---|
 | `/anthem-bcbs/medicare-supplement-overview/` | 3396 | Part A and B deductibles in the overview and the plan lists |

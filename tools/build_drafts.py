@@ -98,7 +98,8 @@ SITES = {
     # Sister sites added Dec 28, 2026. Each already has a short-term page (stm_page=False keeps the
     # generator from drafting another; stm_url points links at the existing one). AZ and OH already
     # have ICHRA pages, so ICHRA is drafted only for CO and WI. None of these four has a Medigap
-    # birthday rule. Facts checked Dec 28, 2026.
+    # birthday rule. Facts checked Dec 28, 2026; Indiana window updated Dec 29, 2026 from the SHIP HEA 1260 fact sheet
+    # (one month before to one month after the birthday, age 65+, same plan letter).
     "az": dict(
         name="Arizona Health Agents", domain="arizonahealthagents.com", state="Arizona", abbr="AZ",
         phone="(855) 847-7020", tel="+18558477020",
@@ -589,10 +590,11 @@ def page_aep(s):
                 'See our <a href="/medicare-supplement-birthday-rule/">Illinois '
                 "Birthday Rule guide</a>.</p>")
     elif s["abbr"] == "IN":
-        bday = ("<h3>Indiana's Birthday Rule</h3><p>Starting in 2026, Indiana gives Medigap policyholders a "
-                "60-day window each year, opening 31 days before their birthday, to switch to the same plan letter with any "
-                "insurer without health questions. For example, you can move from one company's Plan G to "
-                "another company's Plan G if the premium is lower. Medicare Advantage plans are not included. "
+        bday = ("<h3>Indiana's Birthday Rule</h3><p>Since 2026, Indiana lets Medigap policyholders age 65 and older "
+                "switch to the same plan letter with any insurer, without health questions, from one month before "
+                "to one month after their birthday each year. For example, you can move from one company's Plan G to "
+                "another company's Plan G if the premium is lower. The new policy starts on the first day of the month "
+                "after you sign the application. Medicare Advantage plans are not included. "
                 '<a href="https://help.ihealthagents.com/hc/en-us/articles/36287266392343-Can-I-qualify-for-a-'
                 'Medicare-Supplement-Plan-in-Indiana-without-any-medical-questions" target="_blank" '
                 'rel="noopener">Read how the Indiana birthday rule works</a>.</p>')
@@ -1074,7 +1076,7 @@ premium tax credit. Lower-cost options include Bronze plans, short-term coverage
 if your employer offers it.</p>
 <h3>Got a job with benefits?</h3>
 <p>Compare the employer plan to what you would pay on your own. If the employer offers an ICHRA, see our
-<a href="/ichra/">ICHRA guide</a>.</p>
+<a href="/group-insurance/ichra/">ICHRA guide</a>.</p>
 
 <h2>Short-term coverage in Indiana</h2>
 <p>{s['stm_note']} Short-term plans are not ACA coverage and usually exclude pre-existing conditions.
