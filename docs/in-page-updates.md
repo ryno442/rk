@@ -79,6 +79,9 @@ and the live link.
 
 ## California
 
+**Done December 29:** post 5647 now has the 2027 title and body (checked live). The `/medicare/` Birthday Rule heading
+had lost its `birthday-rule` anchor in the Kadence move; it was added back so `/medicare/#birthday-rule` links land.
+
 California's 2027 Medicare numbers article is a separate draft: `drafts/ca/2027-medicare-numbers.html`. It replaces
 the body and title of post 5647 (`/2026-medicare-numbers/`) in place; the post's Yoast title and description already say
 2027.
