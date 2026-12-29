@@ -59,7 +59,7 @@ SITES = {
         name="Pennsylvania Health Agents", domain="pahealthagents.com", state="Pennsylvania", abbr="PA",
         phone="(855) 847-7020", tel="+18558477020",
         mphone="(855) 847-7020", mtel="+18558477020",
-        contact="/contact/",  # existing PA contact page (ID 19) - keep its slug
+        contact="/contact-us/",  # PA contact page (ID 19); /contact/ redirects here
         exchange="Pennie", exchange_url="https://pennie.com/",
         oe="November 1, 2026 through January 15, 2027",
         stm=True,
