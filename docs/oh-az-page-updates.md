@@ -8,6 +8,11 @@ before changing it.
 
 ## Ohio (ohiohealthagents.com): wrong open enrollment dates
 
+**Status December 28:** done by Ryan in wp-admin: the homepage popup text and end date, the CareSource box and the
+first AmeriHealth Caritas Next sentence. The preview page 6639 was set to private from the cloud session. **Still
+wrong:** the AmeriHealth "Your final premium" table cell. It comes from a hidden `apr-oh-wrap` block that code adds to
+carrier pages (Post Snippets, a custom plugin or the iHealth theme), not from any page or post.
+
 Ohio uses HealthCare.gov. CMS extended open enrollment to **January 31, 2027**, and the December 15 deadline for
 January 1 coverage has passed (it was later extended to December 22, which has also passed). Plans chosen now start
 February 1, 2027.

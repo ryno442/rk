@@ -23,7 +23,8 @@ Last updated December 28, 2026, after checking each live site.
 | 4 | Indiana | None of the drafts; an older short-term page exists | Publish 8 (skip short-term) | Jan 31 (HealthCare.gov, extended) |
 | - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
 | 5 | Colorado | None of the 7 drafts | Publish all 7 | Open enrollment ends Jan 15 (Connect for Health Colorado) |
-| 6 | Arizona, Ohio, Wisconsin | None of the drafts (6, 6 and 7) | Publish all | Jan 31 (HealthCare.gov, extended) |
+| 6 | Ohio | All 6 loaded as WordPress drafts Dec 28 (IDs 6853, 6855-6859), not published | Review each preview, set Page Layout to No Sidebar if a sidebar shows, choose parents, publish | Jan 31 (HealthCare.gov, extended) |
+| 6 | Arizona, Wisconsin | None of the drafts (6 and 7) | Publish all | Jan 31 (HealthCare.gov, extended) |
 
 Open enrollment end dates (confirmed December 28, 2026): **HealthCare.gov (Texas, Florida, Indiana) was extended to
 January 31, 2027** by CMS on December 15; Pennie (Pennsylvania) and Get Covered Illinois end January 15; Covered
