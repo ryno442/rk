@@ -25,7 +25,7 @@ Last updated December 28, 2026, after checking each live site.
 | 5 | Colorado | All 7 published Dec 29 (IDs 6686-6692), full width, Yoast title and description set | Optional: add to menus | Open enrollment ends Jan 15 (Connect for Health Colorado) |
 | 6 | Ohio | All 6 published Dec 29 (IDs 6853, 6855-6859), full width, top level | Optional: add to menus, compare hospital indemnity with /faq/hospital-guide/ | Jan 31 (HealthCare.gov, extended) |
 | 6 | Arizona | All 6 published Dec 29 (IDs 7661-7666), full width, Yoast title and description set | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
-| 6 | Wisconsin | None of the 7 drafts | Publish all | Jan 31 (HealthCare.gov, extended) |
+| 6 | Wisconsin | All 7 published Dec 29 (IDs 11086-11092), full width, Yoast set; the REST API works through the BlogVault firewall with a browser User-Agent | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
 
 Open enrollment end dates (confirmed December 28, 2026): **HealthCare.gov (Texas, Florida, Indiana) was extended to
 January 31, 2027** by CMS on December 15; Pennie (Pennsylvania) and Get Covered Illinois end January 15; Covered
