@@ -16,7 +16,7 @@ Last updated December 28, 2026, after checking each live site.
 
 | Order | Site | Live now | Left to do | Deadline |
 |---|---|---|---|---|
-| 1 | Pennsylvania | None of the 7 drafts | Publish all 7 | Open enrollment ends Jan 15 |
+| 1 | Pennsylvania | All 7 published Dec 29 (IDs 723, 725-730), full width, Rank Math title and description set | Optional: add to menus | Open enrollment ends Jan 15 |
 | 2 | Florida | 9 of 10 | Refresh the open enrollment page (it still shows the passed Dec 15 deadline and the old Jan 15 end date); add the short-term page | Open enrollment ends Jan 31 (HealthCare.gov, extended) |
 | 2 | Texas | All 8 topics | Refresh the open enrollment page (it still shows Dec 15 and the old Jan 15 end date) | Jan 31 (HealthCare.gov, extended) |
 | 3 | California | None of the 6 drafts | Publish all 6 | Open enrollment ends Jan 31 |
