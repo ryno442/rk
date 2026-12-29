@@ -20,11 +20,12 @@ Last updated December 28, 2026, after checking each live site.
 | 2 | Florida | 9 of 10 | Refresh the open enrollment page (it still shows the passed Dec 15 deadline and the old Jan 15 end date); add the short-term page | Open enrollment ends Jan 31 (HealthCare.gov, extended) |
 | 2 | Texas | All 8 topics | Refresh the open enrollment page (it still shows Dec 15 and the old Jan 15 end date) | Jan 31 (HealthCare.gov, extended) |
 | 3 | California | None of the 6 drafts | Publish all 6 | Open enrollment ends Jan 31 |
-| 4 | Indiana | None of the drafts; an older short-term page exists | Publish 8 (skip short-term) | Jan 31 (HealthCare.gov, extended) |
+| 4 | Indiana | 7 published Dec 29 (IDs 10142-10148), full width, Yoast set; ICHRA and short-term drafts skipped (pages already exist at /group-insurance/ichra/ and /short-term-health-insurance/) | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
 | - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
 | 5 | Colorado | All 7 published Dec 29 (IDs 6686-6692), full width, Yoast title and description set | Optional: add to menus | Open enrollment ends Jan 15 (Connect for Health Colorado) |
 | 6 | Ohio | All 6 published Dec 29 (IDs 6853, 6855-6859), full width, top level | Optional: add to menus, compare hospital indemnity with /faq/hospital-guide/ | Jan 31 (HealthCare.gov, extended) |
-| 6 | Arizona, Wisconsin | None of the drafts (6 and 7) | Publish all | Jan 31 (HealthCare.gov, extended) |
+| 6 | Arizona | All 6 published Dec 29 (IDs 7661-7666), full width, Yoast title and description set | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
+| 6 | Wisconsin | None of the 7 drafts | Publish all | Jan 31 (HealthCare.gov, extended) |
 
 Open enrollment end dates (confirmed December 28, 2026): **HealthCare.gov (Texas, Florida, Indiana) was extended to
 January 31, 2027** by CMS on December 15; Pennie (Pennsylvania) and Get Covered Illinois end January 15; Covered

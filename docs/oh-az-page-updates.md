@@ -59,6 +59,9 @@ Then search the other Ohio carrier archives and templates for `January 15` and `
 
 ## Arizona (arizonahealthagents.com): 2026 Medicare figures
 
+**Status December 29:** done. The figure swaps on all ten pages were already live (saved December 28). The page 656
+cost example was fixed from the cloud session ($1,478 total, $134 savings) and checked on the live page.
+
 Ten pages quote 2026 Medicare figures. 2027 figures (CMS, November 17, 2026):
 
 | | 2026 | 2027 |
