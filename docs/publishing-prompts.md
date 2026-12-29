@@ -22,7 +22,7 @@ Last updated December 28, 2026, after checking each live site.
 | 3 | California | None of the 6 drafts | Publish all 6 | Open enrollment ends Jan 31 |
 | 4 | Indiana | None of the drafts; an older short-term page exists | Publish 8 (skip short-term) | Jan 31 (HealthCare.gov, extended) |
 | - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
-| 5 | Colorado | None of the 7 drafts | Publish all 7 | Open enrollment ends Jan 15 (Connect for Health Colorado) |
+| 5 | Colorado | All 7 published Dec 29 (IDs 6686-6692), full width, Yoast title and description set | Optional: add to menus | Open enrollment ends Jan 15 (Connect for Health Colorado) |
 | 6 | Ohio | All 6 published Dec 29 (IDs 6853, 6855-6859), full width, top level | Optional: add to menus, compare hospital indemnity with /faq/hospital-guide/ | Jan 31 (HealthCare.gov, extended) |
 | 6 | Arizona, Wisconsin | None of the drafts (6 and 7) | Publish all | Jan 31 (HealthCare.gov, extended) |
 
