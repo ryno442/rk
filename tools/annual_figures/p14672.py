@@ -1,0 +1,65 @@
+import sys,re
+from taxlib import *
+c=raw(14672)
+protect=["<th>2026 Limit</th>","starting in 2026. The video","Starting January 1, 2026, joining a qualifying direct primary care","Starting in 2026, bronze and catastrophic plans"]
+swaps=[
+ ("9.96% of household income for plan years beginning in 2026, up from 9.02% in 2025. Under the federal poverty line safe harbor, a calendar-year 2026 plan is affordable if the employee's self-only contribution is no more than $129.89 per month.","10.22% of household income for plan years beginning in 2027, up from 9.96% in 2026. Under the federal poverty line safe harbor, a calendar-year 2027 plan is affordable if the employee's self-only contribution is no more than $135.92 per month."),
+ ("<strong>HSA Contribution Limits:</strong> $4,400 for self-only coverage and $8,750 for family coverage.","<strong>HSA Contribution Limits:</strong> $4,500 for self-only coverage and $9,000 for family coverage."),
+ ("Minimum deductibles are $1,700 (self-only) and $3,400 (family), with out-of-pocket caps of $8,500 and $17,000.","Minimum deductibles are $1,750 (self-only) and $3,500 (family), with out-of-pocket caps of $8,700 and $17,400."),
+ ("face 2026 employer shared responsibility payments of $3,340 or $5,010 per full-time employee.","face 2027 employer shared responsibility payments of $3,780 or $5,670 per full-time employee."),
+ (" If your plan renews in January 2027, note that the affordability percentage rises again to 10.22%.",""),
+ ("so use the numbers below for 2026 planning.","so use the numbers below for 2027 planning."),
+ ("The IRS raised HSA limits for 2026, and it has already published the 2027 limits for employers planning next year's contributions.","The IRS raised HSA limits again for 2027 (Rev. Proc. 2026-24)."),
+ ("For 2026, an HDHP must have:","For 2027, an HDHP must have:"),
+ ("<strong>Minimum Deductibles</strong>: $1,700 for self-only coverage and $3,400 for family coverage.","<strong>Minimum Deductibles</strong>: $1,750 for self-only coverage and $3,500 for family coverage."),
+ ("<strong>Maximum Out-of-Pocket Limits</strong>: $8,500 for self-only coverage and $17,000 for family coverage.","<strong>Maximum Out-of-Pocket Limits</strong>: $8,700 for self-only coverage and $17,400 for family coverage."),
+ ("(Public Law 119-21) matter for 2026:","(Public Law 119-21) still matter for 2027:"),
+ ("who becomes eligible on July 1, 2026 can contribute $2,200, which is half of the $4,400 annual limit.","who becomes eligible on July 1, 2027 can contribute $2,250, which is half of the $4,500 annual limit."),
+ ("someone who uses the rule for 2026 must remain eligible from December 1, 2026 through December 31, 2027","someone who uses the rule for 2027 must remain eligible from December 1, 2027 through December 31, 2028"),
+ ("For plan years beginning in 2026, coverage is affordable if the employee's contribution for the lowest-cost self-only plan that provides minimum value is no more than 9.96% of household income. That is up from 9.02% in 2025.","For plan years beginning in 2027, coverage is affordable if the employee's contribution for the lowest-cost self-only plan that provides minimum value is no more than 10.22% of household income (Rev. Proc. 2026-26). That is up from 9.96% in 2026."),
+ (" For plan years beginning in 2027, the IRS has already set the percentage at 10.22%.",""),
+ ("The 2026 penalty amounts are higher too.","The 2027 penalty amounts are higher too."),
+ ("the payment is $3,340 per full-time employee per year","the payment is $3,780 per full-time employee per year"),
+ ("the payment is $5,010 per year for each full-time employee","the payment is $5,670 per year for each full-time employee"),
+ (" The IRS has set the 2027 amounts at $3,780 and $5,670."," These amounts are from Rev. Proc. 2026-22; the 2026 amounts were $3,340 and $5,010."),
+ ("For 2025 coverage, Forms 1095-C were due to employees by March 2, 2026, and electronic filing with the IRS was due March 31, 2026. Plan for a similar schedule for 2026 coverage in early 2027, and confirm the exact dates once the IRS posts its 2026 instructions.","For 2026 coverage, Forms 1095-C are due to employees by March 2, 2027, and electronic filing with the IRS is due March 31, 2027. Confirm the dates against the IRS instructions for 2026 forms."),
+ ("does not exceed 9.96% of the federal poverty line","does not exceed 10.22% of the federal poverty line"),
+ ("For a January 1, 2026 plan year, that is the 2025 guideline of $15,650 for the 48 contiguous states, which works out to $129.89 per month.","For a January 1, 2027 plan year, that is the 2026 guideline of $15,960 for the 48 contiguous states, which works out to $135.92 per month ($15,960 x 10.22% / 12)."),
+ ("costs employees $129.89 per month or less","costs employees $135.92 per month or less"),
+ ("Plans with later start dates may be able to use the 2026 guideline, which was published in January 2026.","Plans with later start dates may be able to use the 2027 guideline once it is published, usually in January."),
+ ("<th>2026 Calculation</th>","<th>2027 Calculation</th>"),
+ ("Maximum $129.89/month (calendar-year 2026 plans using the $15,650 guideline)","Maximum $135.92/month (calendar-year 2027 plans using the $15,960 guideline)"),
+ ("<td>9.96% of monthly salary or (hourly rate × 130 hours)</td>","<td>10.22% of monthly salary or (hourly rate × 130 hours)</td>"),
+ ("<td>9.96% of current-year Box 1 wages</td>","<td>10.22% of current-year Box 1 wages</td>"),
+ ("For a calendar-year 2026 plan, that could mean keeping the lowest-cost HDHP at or below the $129.89 monthly","For a calendar-year 2027 plan, that could mean keeping the lowest-cost HDHP at or below the $135.92 monthly"),
+ ("HSA and HDHP limits rose modestly for 2026, while the ACA out-of-pocket maximum rose sharply. The tables below compare 2026 to 2025.","HSA and HDHP limits rose modestly for 2027, while the ACA out-of-pocket maximum rose sharply again. The tables below compare 2027 to 2026."),
+ ("<th><strong>2026</strong></th> <th><strong>2025</strong></th>".replace("> <",">\n<"),"x") if False else ("<th><strong>2025</strong></th>","<th><strong>2026</strong></th>",2),
+ ("<td>Self-only: $4,400 <br>Family: $8,750</td>","<td>Self-only: $4,500 <br>Family: $9,000</td>"),
+ ("<td>Self-only: $4,300 <br>Family: $8,550</td>","<td>Self-only: $4,400 <br>Family: $8,750</td>"),
+ ("<td>Self-only: +$100 <br>Family: +$200</td>","<td>Self-only: +$100 <br>Family: +$250</td>"),
+ ("<td>Self-only: $1,700 <br>Family: $3,400</td>","<td>Self-only: $1,750 <br>Family: $3,500</td>"),
+ ("<td>Self-only: $1,650 <br>Family: $3,300</td>","<td>Self-only: $1,700 <br>Family: $3,400</td>"),
+ ("<td>Self-only: $8,500 <br>Family: $17,000</td>","<td>Self-only: $8,700 <br>Family: $17,400</td>"),
+ ("<td>Self-only: $8,300 <br>Family: $16,600</td>","<td>Self-only: $8,500 <br>Family: $17,000</td>"),
+ ("<td>Self-only: $10,600 <br>Family: $21,200</td>","<td>Self-only: $12,000 <br>Family: $24,000</td>"),
+ ("<td>Self-only: $9,200 <br>Family: $18,400</td>","<td>Self-only: $10,600 <br>Family: $21,200</td>"),
+ ("the HDHP limits ($8,500 self-only and $17,000 family)","the HDHP limits ($8,700 self-only and $17,400 family)"),
+ ("that deductible must be at least $3,400, the family minimum.","that deductible must be at least $3,500, the family minimum."),
+ ("embedded individual out-of-pocket limit of no more than $10,600","embedded individual out-of-pocket limit of no more than $12,000"),
+ (" If your plan renews in 2027, start from the 2027 figures noted above.",""),
+ ("With the 2027 affordability percentage and HSA limits already published, this fall is a good time to plan.","With the 2027 affordability percentage and HSA limits in effect, renewal is a good time to review them."),
+ ("For 2026, affordability is 9.96% of household income. Under the federal poverty line safe harbor, a calendar-year 2026 plan meets the test if the employee's self-only contribution is no more than <strong>$129.89 per month</strong>. The percentage and the poverty guidelines change every year, and the percentage rises to 10.22% for 2027 plan years, so review your contribution levels at each renewal.","For 2027, affordability is 10.22% of household income. Under the federal poverty line safe harbor, a calendar-year 2027 plan meets the test if the employee's self-only contribution is no more than <strong>$135.92 per month</strong>. The percentage and the poverty guidelines change every year, so review your contribution levels at each renewal."),
+ ("at or below <strong>9.96% of household income</strong>. Because employers don't know household income, most use an IRS safe harbor. For a calendar-year 2026 plan, the federal poverty line safe harbor is $129.89 per month.","at or below <strong>10.22% of household income</strong>. Because employers don't know household income, most use an IRS safe harbor. For a calendar-year 2027 plan, the federal poverty line safe harbor is $135.92 per month."),
+ ("To avoid 2026 penalties of $3,340 or $5,010 per full-time employee, review your plans before each renewal.","To avoid 2027 penalties of $3,780 or $5,670 per full-time employee, review your plans before each renewal."),
+ (" For plans renewing in 2027, the percentage rises to 10.22%, so a contribution that works today may not work next year."," The percentage changes every year, so a contribution that works today may not work next year."),
+ ("For 2026, that means up to $4,400 for self-only coverage or $8,750 for family coverage, plus $1,000","For 2027, that means up to $4,500 for self-only coverage or $9,000 for family coverage, plus $1,000"),
+ ("stays within the 9.96% limit","stays within the 10.22% limit"),
+ ("cannot exceed 9.96% of monthly salary, or for hourly employees, 9.96% of the hourly rate times 130 hours. For example, for an employee earning $20 per hour, the maximum monthly contribution would be $258.96.","cannot exceed 10.22% of monthly salary, or for hourly employees, 10.22% of the hourly rate times 130 hours. For example, for an employee earning $20 per hour, the maximum monthly contribution would be $265.72."),
+ ("cannot exceed 9.96% of those wages","cannot exceed 10.22% of those wages"),
+]
+n=yearshift(c,protect,swaps)
+# the +$1,400/+$2,800 change row stays numerically the same for 2026->2027 (10,600 -> 12,000)
+assert all(len(re.findall(k,n))==1 for k in (r'\+\$1,400\s*<br>\s*Family: \+\$2,800',r'\+\$200\s*<br>\s*Family: \+\$400',r'\+\$50\s*<br>\s*Family: \+\$100',r'\+\$100\s*<br>\s*Family: \+\$250'))
+for k in (r'\$129\.89',r'9\.96%',r'\$4,400',r'\$3,340',r'2026',r'2025'):
+    print(k,[re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',n[max(0,m.start()-80):m.start()+70])) for m in re.finditer(k,n)])
+if len(sys.argv)>1: save(14672,n,title="ACA and HSA Employer Contributions: 2027 Guide",meta={'_yoast_wpseo_title':"ACA and HSA Employer Contributions: 2027 Guide",'_yoast_wpseo_metadesc':"2027 ACA affordability is 10.22%, penalties are $3,780/$5,670, and HSA limits are $4,500/$9,000. What Illinois employers need to know about HSA funding."})
