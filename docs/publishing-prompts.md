@@ -24,7 +24,7 @@ Last updated December 28, 2026, after checking each live site.
 | - | Illinois | All done | Nothing; open enrollment and Medicare pages were refreshed Dec 28 | - |
 | 5 | Colorado | All 7 published Dec 29 (IDs 6686-6692), full width, Yoast title and description set | Linked Dec 30 from home (333), /carriers/ (14), /medicare-supplement/ (336), /group/ (3000), /allstate-hospital-expense/ (6438), /colorado-life-insurance/ (125), and 5 menu items (IDs 6703-6707) | Open enrollment ends Jan 15 (Connect for Health Colorado) |
 | 6 | Ohio | All 6 published Dec 29 (IDs 6853, 6855-6859), full width, top level | Optional: add to menus, compare hospital indemnity with /faq/hospital-guide/ | Jan 31 (HealthCare.gov, extended) |
-| 6 | Arizona | All 6 published Dec 29 (IDs 7661-7666), full width, Yoast title and description set | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
+| 6 | Arizona | All 6 published Dec 29 (IDs 7661-7666), full width, Yoast title and description set | Linked Dec 30 from home (333), /individual-health-insurance/ (14), /medicare/ (336), /short-term-health-insurance/ (514), /life-insurance-appointment/ (7572), and 6 menu items (IDs 7675-7680); menu renumbered to clear duplicate positions | Jan 31 (HealthCare.gov, extended) |
 | 6 | Wisconsin | All 7 published Dec 29 (IDs 11086-11092), full width, Yoast set; the REST API works through the BlogVault firewall with a browser User-Agent | Optional: add to menus | Jan 31 (HealthCare.gov, extended) |
 
 Open enrollment end dates (confirmed December 28, 2026): **HealthCare.gov (Texas, Florida, Indiana) was extended to
