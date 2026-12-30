@@ -16,7 +16,7 @@ Last updated December 28, 2026, after checking each live site.
 
 | Order | Site | Live now | Left to do | Deadline |
 |---|---|---|---|---|
-| 1 | Pennsylvania | All 7 published Dec 29 (IDs 723, 725-730), full width, Rank Math title and description set | Optional: add to menus | Open enrollment ends Jan 15 |
+| 1 | Pennsylvania | All 7 published Dec 29 (IDs 723, 725-730), full width, Rank Math title and description set | Linked Dec 30 from home (10), /individual/ (15), /pennie/ (16), /medicare/ (17) and /faq/ (23, new FAQ item); header/footer menus are baked into each page, so not added | Open enrollment ends Jan 15 |
 | 2 | Florida | All 10 published; open enrollment page refreshed (Jan 31); short-term page published Dec 29 (ID 13038) | Optional: add short-term to the Individual menu | Open enrollment ends Jan 31 (HealthCare.gov, extended) |
 | 2 | Texas | All 8 topics | Refresh the open enrollment page (it still shows Dec 15 and the old Jan 15 end date) | Jan 31 (HealthCare.gov, extended) |
 | 3 | California | All 6 published Dec 29 (IDs 6127-6132), Yoast set, Kadence title shown (`_kad_post_title` normal; the site hides titles by default); 2027 Medicare article (post 5647) replaced in place | Linked Dec 29: homepage cards, /learn/ (new "Extra protection" column), /individual-health-insurance/, /medicare/, /appointments/life/, and 3 menu items (IDs 6145-6147) | Open enrollment ends Jan 31 |
