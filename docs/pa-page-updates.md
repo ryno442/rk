@@ -72,23 +72,97 @@ Replace with:
 Note: the find text may be stored as `Pennsylvania's` (a plain apostrophe) rather than `&#39;` in the raw content. Match
 whichever is there, and use the same form in the replacement.
 
-## Pending: after January 2, 2027
+## Ready now: Jefferson Health outcome (checked January 2, 2027)
 
-The Jefferson Health contract with Independence Blue Cross ends December 31, 2026, and no deal had been announced as of
-December 24. If it lapses, the Insurance Commissioner has said he will suspend the termination for Jefferson
-**hospitals** for up to six months, for fully insured commercial plans only. That doesn't cover Jefferson physician
-office visits, self-funded or level-funded plans, Medicare Advantage or Medicaid.
-Source: [IBX statement](https://news.ibx.com/newsroom/jefferson-health-negotiations/).
+Independence Blue Cross and Jefferson Health announced a new multi-year contract on December 30, 2026, a day before
+the old one ended. It keeps Jefferson's hospitals, physicians and care sites in network for all IBX members, including
+commercial and Medicare Advantage. Keystone First (Medicaid, D-SNP) signed separately, and the two settled Jefferson's
+lawsuit. Members don't need to do anything. Highmark and Jefferson had already agreed a three-year contract on
+December 17, 2026 (from January 1, 2027, pending Pennsylvania Insurance Department approval).
+Sources: [IBX newsroom](https://news.ibx.com/newsroom/press-release/jefferson-health-agreement/),
+[Inquirer, Dec 30](https://www.inquirer.com/health/jefferson-health-ibx-new-contract-20261230.html),
+[Jefferson/GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/30/3428594/0/en/jefferson-health-and-independence-blue-cross-reach-new-multi-year-agreement.html).
 
-Once the outcome is known, these lines need updating:
+Each find text below occurs exactly once in the page's content.raw (checked January 2, 2027). The content is Divi 5
+with plain HTML (not \u003c-escaped) in these spots, and apostrophes are plain `'`.
 
-| Page | Current text |
-|---|---|
-| Independence (104, /groups/independence/) | "The open question for 2027 is Jefferson Health: its contract with IBX was still unsettled in November." and "Jefferson Health contract with IBX expires January 1, 2027 unless renewed; Jefferson also sued IBX in July 2026" |
-| Compare carriers (628, /groups/compare-carriers/) | "Jefferson Health's contracts with Independence and Highmark expire unless renewed; talks were still open in November 2026." |
-| Oscar individual (75, /individual/oscar/) | "Jefferson Health's contracts with Independence Blue Cross and Highmark end December 31 unless they reach a deal. Oscar is not part of that dispute." |
+### 3. Independence group page (page 104, /groups/independence/)
 
-Exact replacements will be added here on January 2.
+**3a find:**
+
+```html
+The open question for 2027 is Jefferson Health: its contract with IBX was still unsettled in November.
+```
+
+**Replace with:**
+
+```html
+Jefferson Health stays in network: IBX and Jefferson signed a new multi-year contract on December 30, 2026, covering commercial and Medicare Advantage members.
+```
+
+**3b find:**
+
+```html
+<li>Jefferson Health contract with IBX expires January 1, 2027 unless renewed; Jefferson also sued IBX in July 2026</li>
+```
+
+**Replace with:**
+
+```html
+<li>Jefferson Health signed a new multi-year IBX contract on December 30, 2026 and settled its July 2026 lawsuit; Jefferson hospitals and doctors stay in network</li>
+```
+
+**3c (sources line) find:**
+
+```html
+<a href="https://www.inquirer.com/health/jefferson-highmark-ibx-insurance-contract-talks-20261106.html" rel="nofollow noopener" target="_blank">Inquirer: Jefferson, Highmark and IBX contract talks</a>
+```
+
+**Replace with:**
+
+```html
+<a href="https://news.ibx.com/newsroom/press-release/jefferson-health-agreement/" rel="nofollow noopener" target="_blank">IBX: new agreement with Jefferson Health</a>
+```
+
+### 4. Compare carriers (page 628, /groups/compare-carriers/)
+
+**4a find:**
+
+```html
+Jefferson Health's contracts with Independence and Highmark expire unless renewed; talks were still open in November 2026.
+```
+
+**Replace with:**
+
+```html
+Jefferson Health signed new contracts with Highmark (December 17, 2026: three years from January 1, 2027, pending state approval) and Independence (December 30, 2026: multi-year), so Jefferson stays in network with both.
+```
+
+**4b (sources line) find:**
+
+```html
+<a href="https://www.inquirer.com/health/jefferson-highmark-ibx-insurance-contract-talks-20261106.html" rel="nofollow noopener" target="_blank">Inquirer: Jefferson, Highmark and IBX contract talks</a>
+```
+
+**Replace with:**
+
+```html
+<a href="https://news.ibx.com/newsroom/press-release/jefferson-health-agreement/" rel="nofollow noopener" target="_blank">IBX: new agreement with Jefferson Health</a>; <a href="https://www.highmark.com/newsroom/press-releases/jefferson-health-and-highmark-announce-letter-of-agreement" rel="nofollow noopener" target="_blank">Highmark: agreement with Jefferson Health</a>
+```
+
+### 5. Oscar individual (page 75, /individual/oscar/)
+
+**5 find:**
+
+```html
+<li>Jefferson Health's contracts with Independence Blue Cross and Highmark end December 31 unless they reach a deal. Oscar is not part of that dispute.</li>
+```
+
+**Replace with:**
+
+```html
+<li>Jefferson Health signed new contracts with Independence Blue Cross (December 30, 2026) and Highmark (December 17, 2026), so it stays in network with both for 2027. Oscar was not part of those talks.</li>
+```
 
 ---
 
